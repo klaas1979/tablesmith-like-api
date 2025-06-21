@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tablesmith-like API Vanilla JS Example</title>
+  <style>
+    body { font-family: sans-serif; margin: 1em; }
+    textarea, input { font-family: monospace; }
+    #output { background: #f4f4f4; padding: 0.5em; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Tablesmith-like API Demo</h1>
+  <label for="tablesrc">Table Definition (.tab):</label><br>
+  <textarea id="tablesrc" cols="80" rows="8">:Start
+1,Hello
+2,World</textarea><br><br>
+
+  <label for="callstr">Call Expression:</label><br>
+  <input id="callstr" type="text" size="80" value="[Start]:3"><br><br>
+
+  <button id="execbtn">Execute</button>
+
+  <h2>Output</h2>
+  <pre id="output"></pre>
+
+  <script type="module">
+    import { Tablesmith } from '../../lib/esm/src/index.js';
+
+    const ts = new Tablesmith();
+
+    document.getElementById('execbtn').addEventListener('click', async () => {
+      const src = document.getElementById('tablesrc').value;
+      ts.reset();
+      ts.addTable('default', 'example.tab', src);
+      const call = document.getElementById('callstr').value;
+      const result = await ts.evaluate(call);
+      document.getElementById('output').textContent = result.toString();
+    });
+  </script>
+</body>
+</html>
