@@ -35,10 +35,10 @@ class TSParserFactory {
   }
 
   /**
-   * Adds empty Group with given name to table and sets it to the currently parsed group.
-   * @param name of new group, must be unique or throws.
-   * @param rangeAsProbabilty should the range values be interpreted as a probability distribution, or as fixed ranges.
-   * @param nonRepeating should results on this group be only be drawn once, in multiply evaluatios.
+   * Adds an empty group to the table and sets it as the current group context.
+   * @param name name of the new group; must be unique or an error is thrown.
+   * @param rangeAsProbabilty if true, interpret range entries as probabilities; otherwise as fixed ranges.
+   * @param nonRepeating if true, each result is only drawn once (non-repeating behavior).
    */
   addGroup(name: string, rangeAsProbabilty: boolean, nonRepeating: boolean): void {
     const group = this.table.addGroup(name, rangeAsProbabilty, nonRepeating);

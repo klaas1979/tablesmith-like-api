@@ -31,11 +31,10 @@ class Tablesmith {
   }
 
   /**
-   * Roll on a Table and Group and returns evaluated string. Roll can be preset with optional modifier '=' or
-   * roll can be modified by a value using '+' or '-' to add modifier to the roll.
-   * @param call TableCallValues or Expression to get evaluated Text Result for,
-   * form is [Table.Group] or [Group] with potential added modifier in the form "=int", "+int" or "-int".
-   * @returns TableResult or TableResult[] single Result or array of results.
+   * Rolls on a table/group and returns the result(s) as text.
+   * @param call TableCallValues or string expression (e.g. "[Table.Group]:2").
+   * @param parameters optional array of parameter name/value pairs.
+   * @returns CallResult containing one or more roll outcomes.
    */
   async evaluate(
     call: TableCallValues | string,
@@ -67,9 +66,9 @@ class Tablesmith {
   }
 
   /**
-   * Parses an evaluate expressions for Tablesmith.
-   * @param expression to parse.
-   * @returns TableCallValues to evaluate.
+   * Parses a call expression into TableCallValues for evaluation.
+   * @param call TableCallValues instance or string expression to parse.
+   * @returns populated TableCallValues ready for evaluation.
    */
   parseEvaluateCall(call: TableCallValues | string): TableCallValues {
     const tableCallValues = this._createCallValues(call);
@@ -144,15 +143,15 @@ class Tablesmith {
   }
 
   /**
-   * Registers the async callback function for InputText.
-   * @param callback to register as external input function, if a TS InputList is encountered.
+   * Registers a callback for @InputList (list selection) interactions.
+   * @param callback async function that returns the selected index from the provided options.
    */
   registerInputListCallback(callback: InputListCallback): void {
     this.inputListCallback = callback;
   }
   /**
-   * Registers the async callback function for InputText.
-   * @param callback to register as external input function, if a TS InputList is encountered.
+   * Registers a callback for @InputText (text entry) interactions.
+   * @param callback async function that returns the entered text for the prompt.
    */
   registerInputTextCallback(callback: InputTextCallback): void {
     this.inputTextCallback = callback;

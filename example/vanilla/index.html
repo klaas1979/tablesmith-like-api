@@ -11,31 +11,35 @@
 </head>
 <body>
   <h1>Tablesmith-like API Demo</h1>
-  <label for="tablesrc">Table Definition (.tab):</label><br>
+  <label for="tablesrc">TableDefinition.tab:</label><br>
   <textarea id="tablesrc" cols="80" rows="8">:Start
 1,Hello
 2,World</textarea><br><br>
 
   <label for="callstr">Call Expression:</label><br>
-  <input id="callstr" type="text" size="80" value="[Start]:3"><br><br>
+  <input id="callstr" type="text" size="80" value="[TableDefinition.Start]"><br><br>
 
   <button id="execbtn">Execute</button>
 
   <h2>Output</h2>
   <pre id="output"></pre>
 
-  <script type="module">
-    import { Tablesmith } from '../../lib/esm/src/index.js';
-
-    const ts = new Tablesmith();
+  <script src="../../dist/tablesmith.umd.js"></script>
+  <script>
+    const ts = new Tablesmith.Tablesmith();
 
     document.getElementById('execbtn').addEventListener('click', async () => {
       const src = document.getElementById('tablesrc').value;
       ts.reset();
-      ts.addTable('default', 'example.tab', src);
+      ts.addTable('default', 'TableDefinition.tab', src);
       const call = document.getElementById('callstr').value;
       const result = await ts.evaluate(call);
-      document.getElementById('output').textContent = result.toString();
+      console.log(result);
+      if (result.isError()) {
+        document.getElementById('output').textContent = `Error: ${result.asString()}`;
+        return;
+      }
+      document.getElementById('output').textContent = result.asString();
     });
   </script>
 </body>

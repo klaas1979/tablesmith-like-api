@@ -245,11 +245,11 @@ export class TSTable {
   }
 
   /**
-   * Adds empty Group with given name.
-   * @param name of new group, must be unique or throws.
-   * @param rangeAsProbabilty should range values added to the group by interpreted as probability values 'true' for yes.
-   * @returns TSGroup the newly created and added group.
-   * @param nonRepeating should results on this group be only be drawn once, in multiply evaluatios.
+   * Adds an empty group with the given name to this table.
+   * @param name name of the new group; must be unique or an error is thrown.
+   * @param rangeAsProbabilty if true, interpret range values as probabilities; otherwise as fixed ranges.
+   * @param nonRepeating if true, each result is drawn only once (non-repeating behavior).
+   * @returns the newly created TSGroup instance.
    */
   addGroup(name: string, rangeAsProbabilty: boolean, nonRepeating: boolean): TSGroup {
     if (this.groupForName(name)) throw Error(`Group name already defined got '${name}'`);
