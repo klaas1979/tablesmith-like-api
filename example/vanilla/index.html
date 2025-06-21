@@ -11,34 +11,53 @@
 </head>
 <body>
   <h1>Tablesmith-like API Demo</h1>
-  <label for="tablesrc">TableDefinition.tab:</label><br>
-  <textarea id="tablesrc" cols="80" rows="8">:Start
-1,Hello
-2,World</textarea><br><br>
+  <label for="tablesrc">Table Definition (.tab):</label><br>
+  <textarea id="tablesrc" cols="80" rows="10">:Start
+1,{Msg~Starting demo...}{InputText~Enter your name:,Player1}{Msg~Welcome, %enter your name%!}{InputList~Pick,Choose a color:,Red,Green,Blue}{Msg~You selected: %Pick%!}{Status~Demo completed}
+2,Final line of demo
+</textarea><br><br>
 
   <label for="callstr">Call Expression:</label><br>
   <input id="callstr" type="text" size="80" value="[TableDefinition.Start]"><br><br>
 
   <button id="execbtn">Execute</button>
 
-  <h2>Output</h2>
+  <h2>Messages</h2>
+  <pre id="msglg" style="background:#eef; padding:0.5em;"></pre>
+  <h2>Result</h2>
   <pre id="output"></pre>
+  <h2>Status</h2>
+  <div id="status" style="background:#efe; padding:0.5em;"></div>
 
   <script src="../../dist/tablesmith.umd.js"></script>
   <script>
     const ts = new Tablesmith.Tablesmith();
 
+    // Interactive callbacks
+    ts.registerMsgCallback(async (msg) => {
+      document.getElementById('msglg').textContent += msg + '\n';
+    });
+    ts.registerStatusCallback(async (status) => {
+      document.getElementById('status').textContent = status;
+    });
+    ts.registerInputTextCallback(async (prompt, def) => {
+      return window.prompt(prompt, def) || def;
+    });
+    ts.registerInputListCallback(async (defIdx, prompt, opts) => {
+      const list = opts.map((o,i) => `${i+1}: ${o}`).join('\n');
+      const sel = window.prompt(prompt + '\n' + list, String(defIdx));
+      const idx = Number.parseInt(sel || String(defIdx));
+      return isNaN(idx) || idx<1 || idx>opts.length ? defIdx : idx;
+    });
+
     document.getElementById('execbtn').addEventListener('click', async () => {
+      document.getElementById('msglg').textContent = '';
+      document.getElementById('status').textContent = '';
       const src = document.getElementById('tablesrc').value;
       ts.reset();
       ts.addTable('default', 'TableDefinition.tab', src);
       const call = document.getElementById('callstr').value;
       const result = await ts.evaluate(call);
-      console.log(result);
-      if (result.isError()) {
-        document.getElementById('output').textContent = `Error: ${result.asString()}`;
-        return;
-      }
       document.getElementById('output').textContent = result.asString();
     });
   </script>

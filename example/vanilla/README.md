@@ -29,4 +29,10 @@ This demonstrates usage of tablesmith-like-api in a plain browser page (no bundl
 - An input box for the call expression (e.g. `[Start]`, `[MyTable.Group]:3`).
 - An "Execute" button evaluates the call and prints the results.
 
-The example imports the UMD bundle from `dist/tablesmith.umd.js` and uses it directly in the browser.
+The example uses the UMD bundle at `dist/tablesmith.umd.js` and registers callbacks so that:
+- `@Msg` calls append messages to the Messages log.
+- `@Status` calls update the Status box.
+- `@InputText` calls prompt for text input via `window.prompt`.
+- `@InputList` calls prompt for choice selection via `window.prompt`.
+
+The default table definition is now two ranges: the first range (`1, ...`) invokes all four function calls in sequence in one entry, and the second range (`2,Final line of demo`) shows a normal range entry. Rolling once on `Start` will execute the function calls, then show the final line when rolling twice.
