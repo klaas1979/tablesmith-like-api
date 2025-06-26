@@ -12,9 +12,15 @@
 <body>
   <h1>Tablesmith-like API Demo</h1>
   <label for="tablesrc">Table Definition (.tab):</label><br>
-  <textarea id="tablesrc" cols="80" rows="10">:Start
-1,{Msg~Starting demo...}{InputText~Enter your name:,Player1}{Msg~Welcome, %enter your name%!}{InputList~Pick,Choose a color:,Red,Green,Blue}{Msg~You selected: %Pick%!}{Status~Demo completed}
-2,Final line of demo
+  <textarea id="tablesrc" cols="80" rows="10">
+%name%,Ragnar
+%pick%,1
+:Start
+1,{Msg~Starting demo...}
+_|name={InputText~%name%,Player}|{Msg~Welcome, %name%!}
+_|pick={InputList~%pick%,Choose a color:,Red,Green,Blue}|
+_{Msg~You selected: %pick%!}{Status~Demo completed}
+_%name% choose %pick%
 </textarea><br><br>
 
   <label for="callstr">Call Expression:</label><br>
@@ -58,6 +64,10 @@
       ts.addTable('default', 'TableDefinition.tab', src);
       const call = document.getElementById('callstr').value;
       const result = await ts.evaluate(call);
+      if (result.isError()) {
+        document.getElementById('output').textContent = 'Error: ' + result.getErrorMessage();
+        return;
+      }
       document.getElementById('output').textContent = result.asString();
     });
   </script>
