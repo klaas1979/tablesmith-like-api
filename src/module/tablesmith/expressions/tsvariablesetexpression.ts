@@ -1,7 +1,10 @@
-import CallSplitter from './callsplitter';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
+import CallSplitter from "./callsplitter";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
 
 /**
  * Class representing a variable Set expression.
@@ -11,51 +14,63 @@ export default class TSVariableSetExpression extends BaseTSExpression {
   call: { tablename: string; variablename: string };
   type: string;
   valueExpression: TSExpression;
-  constructor(varNameExpression: TSExpression, type: string, valueExpression: TSExpression) {
+  constructor(
+    varNameExpression: TSExpression,
+    type: string,
+    valueExpression: TSExpression,
+  ) {
     super();
     this.varNameExpression = varNameExpression;
     this.type = type;
     this.valueExpression = valueExpression;
-    this.call = { tablename: '', variablename: '' };
+    this.call = { tablename: "", variablename: "" };
   }
 
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
     const evaluated = await this.varNameExpression.evaluate(evalcontext);
-    this.call = CallSplitter.forVariable().split(evalcontext, evaluated.asString());
+    this.call = CallSplitter.forVariable().split(
+      evalcontext,
+      evaluated.asString(),
+    );
     const value = await this.valueExpression.evaluate(evalcontext);
-    const currentValue = evalcontext.getVar(this.call.tablename, this.call.variablename);
+    const currentValue = evalcontext.getVar(
+      this.call.tablename,
+      this.call.variablename,
+    );
     switch (this.type) {
-      case '=':
+      case "=":
         this.evaluateSet(evalcontext, currentValue, value);
         break;
-      case '+':
+      case "+":
         this.evaluatePlus(evalcontext, currentValue, value);
         break;
-      case '-':
+      case "-":
         this.evaluateMinus(evalcontext, currentValue, value);
         break;
-      case '*':
+      case "*":
         this.evaluateMult(evalcontext, currentValue, value);
         break;
-      case '/':
+      case "/":
         this.evaluateDiv(evalcontext, currentValue, value);
         break;
-      case '\\':
+      case "\\":
         this.evaluateDivRound(evalcontext, currentValue, value);
         break;
-      case '&':
+      case "&":
         this.evaluateAppendText(evalcontext, currentValue, value);
         break;
-      case '<':
+      case "<":
         this.evaluateMinimumBoundary(evalcontext, currentValue, value);
         break;
-      case '>':
+      case ">":
         this.evaluateMaximumBoundary(evalcontext, currentValue, value);
         break;
       default:
-        throw Error(`Unknown Type '${this.type}' cannot set variable '${this.getExpression()}'`);
+        throw Error(
+          `Unknown Type '${this.type}' cannot set variable '${this.getExpression()}'`,
+        );
     }
-    return new SingleTSExpressionResult('');
+    return new SingleTSExpressionResult("");
   }
 
   private evaluateSet(
@@ -72,7 +87,10 @@ export default class TSVariableSetExpression extends BaseTSExpression {
     currentValue: string | number | undefined,
     value: TSExpressionResult,
   ) {
-    this.assign(evalcontext, Number.parseFloat(`${currentValue}`) + value.asNumber());
+    this.assign(
+      evalcontext,
+      Number.parseFloat(`${currentValue}`) + value.asNumber(),
+    );
   }
 
   private evaluateMinus(
@@ -80,7 +98,10 @@ export default class TSVariableSetExpression extends BaseTSExpression {
     currentValue: string | number | undefined,
     value: TSExpressionResult,
   ) {
-    this.assign(evalcontext, Number.parseFloat(`${currentValue}`) - value.asNumber());
+    this.assign(
+      evalcontext,
+      Number.parseFloat(`${currentValue}`) - value.asNumber(),
+    );
   }
 
   private evaluateMult(
@@ -88,7 +109,10 @@ export default class TSVariableSetExpression extends BaseTSExpression {
     currentValue: string | number | undefined,
     value: TSExpressionResult,
   ) {
-    this.assign(evalcontext, Number.parseFloat(`${currentValue}`) * value.asNumber());
+    this.assign(
+      evalcontext,
+      Number.parseFloat(`${currentValue}`) * value.asNumber(),
+    );
   }
 
   private evaluateDiv(
@@ -96,7 +120,10 @@ export default class TSVariableSetExpression extends BaseTSExpression {
     currentValue: string | number | undefined,
     value: TSExpressionResult,
   ) {
-    this.assign(evalcontext, Number.parseFloat(`${currentValue}`) / value.asNumber());
+    this.assign(
+      evalcontext,
+      Number.parseFloat(`${currentValue}`) / value.asNumber(),
+    );
   }
 
   private evaluateDivRound(
@@ -104,7 +131,10 @@ export default class TSVariableSetExpression extends BaseTSExpression {
     currentValue: string | number | undefined,
     value: TSExpressionResult,
   ) {
-    this.assign(evalcontext, Math.round(Number.parseFloat(`${currentValue}`) / value.asNumber()));
+    this.assign(
+      evalcontext,
+      Math.round(Number.parseFloat(`${currentValue}`) / value.asNumber()),
+    );
   }
 
   private evaluateMinimumBoundary(
@@ -114,7 +144,8 @@ export default class TSVariableSetExpression extends BaseTSExpression {
   ) {
     const currentInt = Number.parseFloat(`${currentValue}`);
     const newInt = Number.parseFloat(value.asString());
-    if (Number.isNaN(currentInt) || currentInt < newInt) this.assign(evalcontext, newInt);
+    if (Number.isNaN(currentInt) || currentInt < newInt)
+      this.assign(evalcontext, newInt);
   }
 
   private evaluateMaximumBoundary(
@@ -124,7 +155,8 @@ export default class TSVariableSetExpression extends BaseTSExpression {
   ) {
     const currentInt = Number.parseFloat(`${currentValue}`);
     const newInt = value.asNumber();
-    if (Number.isNaN(currentInt) || currentInt > newInt) this.assign(evalcontext, newInt);
+    if (Number.isNaN(currentInt) || currentInt > newInt)
+      this.assign(evalcontext, newInt);
   }
 
   private evaluateAppendText(
@@ -133,7 +165,9 @@ export default class TSVariableSetExpression extends BaseTSExpression {
     value: TSExpressionResult,
   ) {
     const valueString = value.asString();
-    const result = currentValue ? `${currentValue}${valueString}` : `${valueString}`;
+    const result = currentValue
+      ? `${currentValue}${valueString}`
+      : `${valueString}`;
     this.assign(evalcontext, result);
   }
 

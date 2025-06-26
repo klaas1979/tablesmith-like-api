@@ -1,6 +1,9 @@
-import EvaluationContext from './evaluationcontext';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
+import EvaluationContext from "./evaluationcontext";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
 
 /**
  * Math Ceil function on contaned expression.

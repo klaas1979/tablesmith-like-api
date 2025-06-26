@@ -1,15 +1,15 @@
-import EvaluationContext from './expressions/evaluationcontext';
-import GroupCallModifierTerm from './expressions/terms/groupcallmodifierterm';
-import InnerDiceTerm from './expressions/terms/innerdiceterm';
-import IntTerm from './expressions/terms/intterm';
-import TSExpression from './expressions/tsexpression';
+import EvaluationContext from "./expressions/evaluationcontext";
+import GroupCallModifierTerm from "./expressions/terms/groupcallmodifierterm";
+import InnerDiceTerm from "./expressions/terms/innerdiceterm";
+import IntTerm from "./expressions/terms/intterm";
+import TSExpression from "./expressions/tsexpression";
 import {
   SingleTSExpressionResult,
   TSExpressionResult,
   TSExpressionResultCollection,
-} from './expressions/tsexpressionresult';
-import TSExpressions from './expressions/tsexpressions';
-import TSRange from './tsrange';
+} from "./expressions/tsexpressionresult";
+import TSExpressions from "./expressions/tsexpressions";
+import TSRange from "./tsrange";
 /**
  * TSGroup is a Group within a Table. In Tablesmith it looks like:
  * :name
@@ -28,7 +28,11 @@ class TSGroup {
   ranges: TSRange[];
   before: TSExpressions;
   after: TSExpressions;
-  constructor(name: string, rangeAsProbability: boolean, nonRepeating: boolean) {
+  constructor(
+    name: string,
+    rangeAsProbability: boolean,
+    nonRepeating: boolean,
+  ) {
     this.name = name;
     this.rangeAsProbabilty = rangeAsProbability;
     this.nonRepeating = nonRepeating;
@@ -105,7 +109,10 @@ class TSGroup {
    * @param evalcontext EvaluationContext to use.
    * @param groupCallModifier to modify rolls with.
    */
-  async roll(evalcontext: EvaluationContext, groupCallModifier: GroupCallModifierTerm): Promise<TSExpressionResult> {
+  async roll(
+    evalcontext: EvaluationContext,
+    groupCallModifier: GroupCallModifierTerm,
+  ): Promise<TSExpressionResult> {
     let result: TSExpressionResult | undefined = undefined;
     const roller = groupCallModifier.modify(this.rollTerm());
     for (let i = 0; result === undefined && i < this.ranges.length * 10; i++) {
@@ -129,7 +136,9 @@ class TSGroup {
         result = await this.result(evalcontext, range.getLower());
       }
     }
-    return result != undefined ? result : new SingleTSExpressionResult('{Non repeating Group maxed out!}');
+    return result != undefined
+      ? result
+      : new SingleTSExpressionResult("{Non repeating Group maxed out!}");
   }
 
   /**
@@ -148,14 +157,21 @@ class TSGroup {
    * @param rollResult The RollResult to lockup the groups text with.
    * @returns evaluated expression for Range donating result.
    */
-  async result(evalcontext: EvaluationContext, total: number): Promise<TSExpressionResult> {
+  async result(
+    evalcontext: EvaluationContext,
+    total: number,
+  ): Promise<TSExpressionResult> {
     try {
       const result = this.rangeFor(total);
       evalcontext.setLastRoll(this, total);
       const beforeValue = await this.before.evaluate(evalcontext);
       const resultValue = await result.evaluate(evalcontext);
       const afterValue = await this.after.evaluate(evalcontext);
-      return TSExpressionResultCollection.create(beforeValue, resultValue, afterValue).condense();
+      return TSExpressionResultCollection.create(
+        beforeValue,
+        resultValue,
+        afterValue,
+      ).condense();
     } catch (error) {
       throw Error(`Error in Group '${this.name}'\n${error}`);
     }
@@ -235,7 +251,10 @@ class TSGroup {
         }
       }
     }
-    if (!result) throw Error(`Group='${this.name}' could not get TSRange for value=${total}`);
+    if (!result)
+      throw Error(
+        `Group='${this.name}' could not get TSRange for value=${total}`,
+      );
 
     return result;
   }

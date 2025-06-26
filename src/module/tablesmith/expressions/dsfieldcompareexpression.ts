@@ -1,4 +1,4 @@
-import TSExpression from './tsexpression';
+import TSExpression from "./tsexpression";
 
 export default class DSFieldCompareExpression {
   name: TSExpression;

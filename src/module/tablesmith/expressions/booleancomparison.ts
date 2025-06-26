@@ -1,7 +1,10 @@
-import EvaluationContext from './evaluationcontext';
-import { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import TSExpressions from './tsexpressions';
+import EvaluationContext from "./evaluationcontext";
+import { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import TSExpressions from "./tsexpressions";
 
 /**
  * A simple boolean comparison between to TSExpressions, based on TS comparision operators.
@@ -10,7 +13,11 @@ export default class BooleanComparison extends BaseTSExpression {
   ifExpression1: TSExpressions;
   operator: string;
   ifExpression2: TSExpressions;
-  constructor(ifExpression1: TSExpressions, operator: string, ifExpression2: TSExpressions) {
+  constructor(
+    ifExpression1: TSExpressions,
+    operator: string,
+    ifExpression2: TSExpressions,
+  ) {
     super();
     this.ifExpression1 = ifExpression1;
     this.operator = operator;
@@ -23,30 +30,31 @@ export default class BooleanComparison extends BaseTSExpression {
       const e1 = (await this.ifExpression1.evaluate(evalcontext)).trim(),
         e2 = (await this.ifExpression2.evaluate(evalcontext)).trim();
       switch (this.operator) {
-        case '=':
+        case "=":
           boolResult = e1 == e2;
           break;
-        case '!=':
+        case "!=":
           boolResult = e1 != e2;
           break;
-        case '<':
+        case "<":
           boolResult = int(e1) < int(e2);
           break;
-        case '>':
+        case ">":
           boolResult = int(e1) > int(e2);
           break;
-        case '<=':
+        case "<=":
           boolResult = int(e1) <= int(e2);
           break;
-        case '>=':
+        case ">=":
           boolResult = int(e1) >= int(e2);
           break;
         default:
-          return new SingleTSExpressionResult('-1'); // error should throw
+          return new SingleTSExpressionResult("-1"); // error should throw
       }
-      return new SingleTSExpressionResult(boolResult ? '1' : '0');
+      return new SingleTSExpressionResult(boolResult ? "1" : "0");
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      return new SingleTSExpressionResult('-1');
+      return new SingleTSExpressionResult("-1");
     }
   }
 
@@ -59,6 +67,7 @@ export default class BooleanComparison extends BaseTSExpression {
 
 function int(val: string) {
   const int = Number.parseInt(val);
-  if (Number.isNaN(int)) throw Error(`Could not convert '${val}' to integer for If comparison!`);
+  if (Number.isNaN(int))
+    throw Error(`Could not convert '${val}' to integer for If comparison!`);
   return int;
 }

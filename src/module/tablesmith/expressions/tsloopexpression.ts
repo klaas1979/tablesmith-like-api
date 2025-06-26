@@ -1,7 +1,10 @@
-import EvaluationContext from './evaluationcontext';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import TSExpressions from './tsexpressions';
+import EvaluationContext from "./evaluationcontext";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import TSExpressions from "./tsexpressions";
 
 /**
  * Loop expression for iterating given number of times over a block.
@@ -15,8 +18,10 @@ export default class TSLoopExpression extends BaseTSExpression {
     this.block = block;
   }
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
-    let result = '';
-    const maxValue = (await this.counterExpression.evaluate(evalcontext)).asInt();
+    let result = "";
+    const maxValue = (
+      await this.counterExpression.evaluate(evalcontext)
+    ).asInt();
     for (let i = 0; i < maxValue; i++) {
       result += (await this.block.evaluate(evalcontext)).asString();
     }

@@ -1,7 +1,10 @@
-import { TableParameter } from '../tstable';
-import EvaluationContext from './evaluationcontext';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
+import { TableParameter } from "../tstable";
+import EvaluationContext from "./evaluationcontext";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
 
 /**
  * Param Expression that returns value for index of a param list.
@@ -11,7 +14,11 @@ export default class TSParamExpression extends BaseTSExpression {
   indexExpression: TSExpression;
   parameters: TableParameter[];
 
-  constructor(varExpression: TSExpression, indexExpression: TSExpression, parameters: TableParameter[]) {
+  constructor(
+    varExpression: TSExpression,
+    indexExpression: TSExpression,
+    parameters: TableParameter[],
+  ) {
     super();
     this.varExpression = varExpression;
     this.indexExpression = indexExpression;
@@ -19,7 +26,9 @@ export default class TSParamExpression extends BaseTSExpression {
   }
 
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
-    const variable = (await this.varExpression.evaluate(evalcontext)).asString().trim();
+    const variable = (await this.varExpression.evaluate(evalcontext))
+      .asString()
+      .trim();
     const index = await this.evaluateIndex(evalcontext);
     const param = this.parameters.find((param) => {
       return param.variable == variable;

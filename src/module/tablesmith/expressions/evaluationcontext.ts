@@ -1,11 +1,19 @@
-import TSGroup from '../tsgroup';
-import twist from '../../helpers/mersennetwister';
-import { NoteTSExpressionResult, RerollableTSExpressionResult } from './tsexpressionresult';
-import { generateUUID } from '../../helpers/uuid';
-import { InputListCallback, InputTextCallback, MsgCallback, StatusCallback } from '../inputcallbacktypes';
-import TSGenerateExpression from './tsgenerateexpression';
-import { DSStores } from '../dsstore/dsstores';
-import { DSStore } from '../dsstore/dsstore';
+import TSGroup from "../tsgroup";
+import twist from "../../helpers/mersennetwister";
+import {
+  NoteTSExpressionResult,
+  RerollableTSExpressionResult,
+} from "./tsexpressionresult";
+import { generateUUID } from "../../helpers/uuid";
+import {
+  InputListCallback,
+  InputTextCallback,
+  MsgCallback,
+  StatusCallback,
+} from "../inputcallbacktypes";
+import TSGenerateExpression from "./tsgenerateexpression";
+import { DSStores } from "../dsstore/dsstores";
+import { DSStore } from "../dsstore/dsstore";
 
 /**
  * Class providing all needed context for an evaluation, including rolling results, Variables and Parameters
@@ -35,7 +43,9 @@ class EvaluationContext {
     this.callTables = [];
     this.lastRolls = new Map();
     this.readStores = options?.readStores ? options.readStores : new Map();
-    this.storedRerollables = options?.storedRerollables ? options.storedRerollables : new Map();
+    this.storedRerollables = options?.storedRerollables
+      ? options.storedRerollables
+      : new Map();
     this.storedNotes = options?.storedNotes ? options.storedNotes : new Map();
     this.rerollState = options?.rerollState ? options.rerollState : false;
   }
@@ -49,8 +59,10 @@ class EvaluationContext {
       readStores: this.readStores,
       storedRerollables: this.storedRerollables,
     });
-    if (this.inputListCallback) clone.registerInputListCallback(this.inputListCallback);
-    if (this.inputTextCallback) clone.registerInputTextCallback(this.inputTextCallback);
+    if (this.inputListCallback)
+      clone.registerInputListCallback(this.inputListCallback);
+    if (this.inputTextCallback)
+      clone.registerInputTextCallback(this.inputTextCallback);
     if (this.msgCallback) clone.registerMsgCallback(this.msgCallback);
     if (this.statusCallback) clone.registerStatusCallback(this.statusCallback);
     for (const mapTuple of this.variables) {
@@ -148,11 +160,18 @@ class EvaluationContext {
    * @param variablename to get for table.
    * @returns value of variable can be string, number or undefined.
    */
-  getVar(tablename: string | undefined, variablename: string): undefined | string | number {
-    const lookupTablename = !tablename ? this.getCurrentCallTablename() : tablename;
+  getVar(
+    tablename: string | undefined,
+    variablename: string,
+  ): undefined | string | number {
+    const lookupTablename = !tablename
+      ? this.getCurrentCallTablename()
+      : tablename;
     const table = this.variables.get(lookupTablename);
     if (!table || !table?.has(variablename))
-      throw Error(`Variable '${variablename}' not defined for Table '${lookupTablename}'`);
+      throw Error(
+        `Variable '${variablename}' not defined for Table '${lookupTablename}'`,
+      );
     return table.get(variablename);
   }
 
@@ -185,8 +204,14 @@ class EvaluationContext {
    * @param variablename for variable to set value for.
    * @param value to set, may be string, number or undefined.
    */
-  assignVar(tablename: undefined | string, variablename: string, value: undefined | string | number) {
-    const lookupTablename = !tablename ? this.getCurrentCallTablename() : tablename;
+  assignVar(
+    tablename: undefined | string,
+    variablename: string,
+    value: undefined | string | number,
+  ) {
+    const lookupTablename = !tablename
+      ? this.getCurrentCallTablename()
+      : tablename;
     let table = this.variables.get(lookupTablename);
     if (!table) {
       table = new Map();
@@ -219,7 +244,10 @@ class EvaluationContext {
    * @param storename to read from Backend.
    */
   async readDSStore(variable: string, storename: string) {
-    if (!this.dsStores) throw Error('Could not read DSStore, the DSStores backend is not initialized!');
+    if (!this.dsStores)
+      throw Error(
+        "Could not read DSStore, the DSStores backend is not initialized!",
+      );
     const dsStore = await this.dsStores.get(storename);
     this.createDSStore(variable, dsStore);
   }
@@ -229,9 +257,15 @@ class EvaluationContext {
    * @param storename to write data to in Backend.
    */
   async writeDSStore(variable: string, storename: string) {
-    if (!this.dsStores) throw Error('Could not write DSStore, the DSStores backend is not initialized!');
+    if (!this.dsStores)
+      throw Error(
+        "Could not write DSStore, the DSStores backend is not initialized!",
+      );
     const store = this.readStores.get(variable);
-    if (!store) throw Error(`No DSStore defined for variable '${variable}' cannot write to backend '${storename}'!`);
+    if (!store)
+      throw Error(
+        `No DSStore defined for variable '${variable}' cannot write to backend '${storename}'!`,
+      );
     store.setName(storename);
     await this.dsStores.save(store);
   }
@@ -242,9 +276,16 @@ class EvaluationContext {
    * @param fieldName to get.
    * @returns string value of field for entry.
    */
-  getDSStoreEntryField(variable: string, index: number, fieldName: string): string {
+  getDSStoreEntryField(
+    variable: string,
+    index: number,
+    fieldName: string,
+  ): string {
     const store = this.readStores.get(variable);
-    if (!store) throw Error(`No DSStore defined for variable '${variable}', cannot get field for entry!`);
+    if (!store)
+      throw Error(
+        `No DSStore defined for variable '${variable}', cannot get field for entry!`,
+      );
     const value = store.getEntryField(index, fieldName);
     return value;
   }
@@ -259,8 +300,13 @@ class EvaluationContext {
    * @param defaultValue as index starting at 1.
    * @returns The selected item index 1 based.
    */
-  async promptForInputList(defaultValue: number, prompt: string, options: string[]): Promise<number> {
-    if (!this.inputListCallback) throw Error('No InputText Callback is set, cannot prompt for text!');
+  async promptForInputList(
+    defaultValue: number,
+    prompt: string,
+    options: string[],
+  ): Promise<number> {
+    if (!this.inputListCallback)
+      throw Error("No InputText Callback is set, cannot prompt for text!");
     return this.inputListCallback(defaultValue, prompt, options);
   }
 
@@ -270,8 +316,12 @@ class EvaluationContext {
    * @param defaultValue for text.
    * @returns The result for the prompt.
    */
-  async promptForInputText(prompt: string, defaultValue: string): Promise<string> {
-    if (!this.inputTextCallback) throw Error('No InputText Callback is set, cannot prompt for text!');
+  async promptForInputText(
+    prompt: string,
+    defaultValue: string,
+  ): Promise<string> {
+    if (!this.inputTextCallback)
+      throw Error("No InputText Callback is set, cannot prompt for text!");
     return this.inputTextCallback(prompt, defaultValue);
   }
 
@@ -280,7 +330,8 @@ class EvaluationContext {
    * @param prompt to show as question when asking for input text.
    */
   async promptMsg(prompt: string): Promise<void> {
-    if (!this.msgCallback) throw Error('No Msg Callback is set, cannot prompt message!');
+    if (!this.msgCallback)
+      throw Error("No Msg Callback is set, cannot prompt message!");
     return this.msgCallback(prompt);
   }
 
@@ -289,7 +340,8 @@ class EvaluationContext {
    * @param prompt to show as question when asking for input text.
    */
   async setStatus(status: string): Promise<void> {
-    if (!this.statusCallback) throw Error('No Status Callback is set, cannot set status!');
+    if (!this.statusCallback)
+      throw Error("No Status Callback is set, cannot set status!");
     return this.statusCallback(status);
   }
 

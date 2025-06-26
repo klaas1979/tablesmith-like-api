@@ -1,9 +1,9 @@
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
-import DSFieldExpression from './dsfieldexpression';
-import TSDSStoreExpression from './tsdsstoreexpression';
-import TSDSCreateExpression from './tsdscreateexpression';
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import { TSExpressionResult } from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
+import DSFieldExpression from "./dsfieldexpression";
+import TSDSStoreExpression from "./tsdsstoreexpression";
+import TSDSCreateExpression from "./tsdscreateexpression";
 
 /**
  * Class for TS-Function DSCreate, creating Dataset with default values.
@@ -25,10 +25,18 @@ export default class TSDSReadOrCreateExpression extends BaseTSExpression {
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
     let result;
     try {
-      const read = new TSDSStoreExpression('DSRead', this.storeVariableExpression, this.storenameExpression);
+      const read = new TSDSStoreExpression(
+        "DSRead",
+        this.storeVariableExpression,
+        this.storenameExpression,
+      );
       result = await read.evaluate(evalcontext);
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      const create = new TSDSCreateExpression(this.storeVariableExpression, this.fieldsExpressions);
+      const create = new TSDSCreateExpression(
+        this.storeVariableExpression,
+        this.fieldsExpressions,
+      );
       result = await create.evaluate(evalcontext);
     }
     return result;
@@ -41,7 +49,7 @@ export default class TSDSReadOrCreateExpression extends BaseTSExpression {
       .map((field) => {
         return field.getExpression();
       })
-      .join(',');
+      .join(",");
     return `{DSReadOrCreate~${variable},${storename},${fields}}`;
   }
 }

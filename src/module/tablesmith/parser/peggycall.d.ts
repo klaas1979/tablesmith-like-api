@@ -1,4 +1,4 @@
-import { TableCallValues } from '../tablecallvalues';
+import { TableCallValues } from "../tablecallvalues";
 
 declare function parse(expression: string, options: TableCallValues): void;
 declare interface SyntaxError {

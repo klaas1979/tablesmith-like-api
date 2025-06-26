@@ -1,5 +1,5 @@
-import EvaluationContext from './expressions/evaluationcontext';
-import TSGroup from './tsgroup';
+import EvaluationContext from "./expressions/evaluationcontext";
+import TSGroup from "./tsgroup";
 
 export const enum TableParameterType {
   PROMPT,
@@ -16,7 +16,13 @@ export class TableParameter {
   defaultValue: string;
   selectedMultiList: string[] = [];
   options: { index: number; value: string }[];
-  constructor(variable: string, defaultValue: string, prompt: string, multiList: boolean, options: string[]) {
+  constructor(
+    variable: string,
+    defaultValue: string,
+    prompt: string,
+    multiList: boolean,
+    options: string[],
+  ) {
     this.variable = variable;
     this.prompt = prompt;
     this.defaultValue = defaultValue;
@@ -36,7 +42,11 @@ export class TableParameter {
   }
   private validateListValue(): void {
     const defaultNumber = Number.parseInt(this.defaultValue);
-    if (Number.isNaN(defaultNumber) || defaultNumber < 1 || defaultNumber > this.options.length)
+    if (
+      Number.isNaN(defaultNumber) ||
+      defaultNumber < 1 ||
+      defaultNumber > this.options.length
+    )
       throw Error(
         `Default value '${this.defaultValue}' must be integer for list Parameter between 1 and ${this.options.length}`,
       );
@@ -62,27 +72,37 @@ export class TableParameter {
   setDefaultValue(value: string | string[]) {
     switch (this.type) {
       case TableParameterType.PROMPT:
-        if (typeof value != 'string') throw Error(`Type must be string, not a '${typeof value}' cannot set value!`);
+        if (typeof value != "string")
+          throw Error(
+            `Type must be string, not a '${typeof value}' cannot set value!`,
+          );
         this.defaultValue = value;
         break;
       case TableParameterType.LIST:
-        if (typeof value != 'string') throw Error(`Type must be string, not a '${typeof value}' cannot set value!`);
+        if (typeof value != "string")
+          throw Error(
+            `Type must be string, not a '${typeof value}' cannot set value!`,
+          );
         this.defaultValue = value;
         this.validateListValue();
         break;
-      case TableParameterType.MULTI_LIST:
-        if (typeof value == 'string') throw Error(`Type must be string[], not a '${typeof value}' cannot set value!`);
-        let result = '';
+      case TableParameterType.MULTI_LIST: {
+        if (typeof value == "string")
+          throw Error(
+            `Type must be string[], not a '${typeof value}' cannot set value!`,
+          );
+        let result = "";
         for (let i = 0; i < this.options.length; i++) {
           const isSelected = value.find((selected) => {
             return selected == `${i + 1}`;
           });
-          result += isSelected ? '1' : '0';
+          result += isSelected ? "1" : "0";
         }
         this.defaultValue = result;
         this.selectedMultiList = value;
         this.validateMultiListValue();
         break;
+      }
       default:
         throw Error(`Setting value for Type '${this.type}' not implemented!`);
     }
@@ -94,7 +114,7 @@ export class TableParameter {
   _initSelectedMultiList(): void {
     const result: string[] = [];
     for (let i = 0; i < this.defaultValue.length; i++) {
-      if (this.defaultValue[i] == '1') result.push(`${i + 1}`);
+      if (this.defaultValue[i] == "1") result.push(`${i + 1}`);
     }
     this.selectedMultiList = result;
   }
@@ -175,9 +195,14 @@ export class TSTable {
     const variable = this.variables.find((variable) => {
       return variable.name == parameter.variable;
     });
-    if (!variable) throw Error(`Missing variable declaration '${parameter.variable}' for parameter '${parameter}!'`);
+    if (!variable)
+      throw Error(
+        `Missing variable declaration '${parameter.variable}' for parameter '${parameter}!'`,
+      );
     if (this.getParameter(parameter.variable))
-      throw Error(`Parameter for variable '${parameter.variable}' already defined!`);
+      throw Error(
+        `Parameter for variable '${parameter.variable}' already defined!`,
+      );
     this.parameters.push(parameter);
   }
 
@@ -219,13 +244,16 @@ export class TSTable {
    * @param context the EvaluationContext to set parameters to.
    * @param params to set for evaluation.
    */
-  setParametersForEvaluationByIndex(context: EvaluationContext, params: string[]): void {
+  setParametersForEvaluationByIndex(
+    context: EvaluationContext,
+    params: string[],
+  ): void {
     if (params.length > 0) {
       if (this.parameters.length != params.length)
         throw Error(
           `Cannot set parameters by index, length do not match, needed=${this.parameters.length} got length=${
             params.length
-          } values='${params.join(',')}'`,
+          } values='${params.join(",")}'`,
         );
       const clone = [...params].reverse();
       for (const parameter of this.parameters) {
@@ -251,8 +279,13 @@ export class TSTable {
    * @param nonRepeating if true, each result is drawn only once (non-repeating behavior).
    * @returns the newly created TSGroup instance.
    */
-  addGroup(name: string, rangeAsProbabilty: boolean, nonRepeating: boolean): TSGroup {
-    if (this.groupForName(name)) throw Error(`Group name already defined got '${name}'`);
+  addGroup(
+    name: string,
+    rangeAsProbabilty: boolean,
+    nonRepeating: boolean,
+  ): TSGroup {
+    if (this.groupForName(name))
+      throw Error(`Group name already defined got '${name}'`);
     const tsGroup = new TSGroup(name, rangeAsProbabilty, nonRepeating);
     this.groups.push(tsGroup);
     return tsGroup;

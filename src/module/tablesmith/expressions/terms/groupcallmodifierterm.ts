@@ -1,10 +1,10 @@
-import MinusTerm from './minusterm';
-import PlusTerm from './plusterm';
-import { MODIFIERS } from '../../tablecallvalues';
-import TSExpression, { BaseTSExpression } from '../tsexpression';
-import TSTextExpression from '../tstextexpression';
-import { TSExpressionResult } from '../tsexpressionresult';
-import EvaluationContext from '../evaluationcontext';
+import MinusTerm from "./minusterm";
+import PlusTerm from "./plusterm";
+import { MODIFIERS } from "../../tablecallvalues";
+import TSExpression, { BaseTSExpression } from "../tsexpression";
+import TSTextExpression from "../tstextexpression";
+import { TSExpressionResult } from "../tsexpressionresult";
+import EvaluationContext from "../evaluationcontext";
 
 /**
  * A modifier for a table group call, consists of the operation "+", "-" or "="(fixed) modifier and the term
@@ -13,7 +13,10 @@ import EvaluationContext from '../evaluationcontext';
 export default class GroupCallModifierTerm extends BaseTSExpression {
   modifierType: MODIFIERS;
   modifierTerm: TSExpression;
-  private constructor(modifierType: MODIFIERS, modifierExpression: TSExpression) {
+  private constructor(
+    modifierType: MODIFIERS,
+    modifierExpression: TSExpression,
+  ) {
     super();
     this.modifierType = modifierType;
     this.modifierTerm = modifierExpression;
@@ -24,14 +27,14 @@ export default class GroupCallModifierTerm extends BaseTSExpression {
    * @returns The expression this Group call modifier translates to.
    */
   getExpression(): string {
-    if (this.modifierType == MODIFIERS.none) return '';
+    if (this.modifierType == MODIFIERS.none) return "";
     return `${this.modifierType}${this.modifierTerm.getExpression()}`;
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
     throw Error(
-      'Cannot roll this term Group Calls need runtime information about rolled upon Group to get maxValue for range',
+      "Cannot roll this term Group Calls need runtime information about rolled upon Group to get maxValue for range",
     );
   }
 
@@ -50,7 +53,9 @@ export default class GroupCallModifierTerm extends BaseTSExpression {
     } else if (this.modifierType == MODIFIERS.equal) {
       return this.modifierTerm;
     }
-    throw Error(`Modfier Type '${this.modifierType}' unknown cannot create Term!`);
+    throw Error(
+      `Modfier Type '${this.modifierType}' unknown cannot create Term!`,
+    );
   }
 
   /**
@@ -59,8 +64,12 @@ export default class GroupCallModifierTerm extends BaseTSExpression {
    * @param modifierExpression the number to modify with.
    * @returns GroupCallModifierTerm to modify rolls with.
    */
-  static create(modifierType: string, modifierExpression: TSExpression | number): GroupCallModifierTerm {
-    if (typeof modifierExpression == 'number') modifierExpression = new TSTextExpression(`${modifierExpression}`);
+  static create(
+    modifierType: string,
+    modifierExpression: TSExpression | number,
+  ): GroupCallModifierTerm {
+    if (typeof modifierExpression == "number")
+      modifierExpression = new TSTextExpression(`${modifierExpression}`);
     let result;
     switch (modifierType) {
       case MODIFIERS.none:
@@ -104,7 +113,9 @@ export default class GroupCallModifierTerm extends BaseTSExpression {
    * @param modifierExpression to evaluate to get fixed value.
    * @returns Fixe Value Groupcall modifier.
    */
-  static createFixedValue(modifierExpression: TSExpression): GroupCallModifierTerm {
+  static createFixedValue(
+    modifierExpression: TSExpression,
+  ): GroupCallModifierTerm {
     return new GroupCallModifierTerm(MODIFIERS.equal, modifierExpression);
   }
 
@@ -113,6 +124,6 @@ export default class GroupCallModifierTerm extends BaseTSExpression {
    * @returns Modifier to leave roll as is.
    */
   static createUnmodified(): GroupCallModifierTerm {
-    return new GroupCallModifierTerm(MODIFIERS.none, new TSTextExpression('0'));
+    return new GroupCallModifierTerm(MODIFIERS.none, new TSTextExpression("0"));
   }
 }

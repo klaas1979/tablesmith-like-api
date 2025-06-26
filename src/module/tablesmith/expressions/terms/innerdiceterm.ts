@@ -1,6 +1,9 @@
-import EvaluationContext from '../evaluationcontext';
-import TSExpression, { BaseTSExpression } from '../tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from '../tsexpressionresult';
+import EvaluationContext from "../evaluationcontext";
+import TSExpression, { BaseTSExpression } from "../tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "../tsexpressionresult";
 /**
  * Inner Term for a dice roll, containing one or many dice rolls with possible to be chained by math expressions,
  * i.e. 3d6+2d4. The inner dice while not add Function name to term, but only the bare dice term.
@@ -26,7 +29,10 @@ export default class InnerDiceTerm extends BaseTSExpression {
     return new SingleTSExpressionResult(total);
   }
 
-  private async evalTerm(term: TSExpression, evalcontext: EvaluationContext): Promise<number> {
+  private async evalTerm(
+    term: TSExpression,
+    evalcontext: EvaluationContext,
+  ): Promise<number> {
     const result = await term.evaluate(evalcontext);
     // TODO log problem if (Number.isNaN(Number.parseFloat(result.asString())))
     return result.asInt();

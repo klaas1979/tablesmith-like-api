@@ -1,18 +1,19 @@
-import { TableCallValues } from './tablecallvalues';
-import EvaluationContext from './expressions/evaluationcontext';
-import { TSExpressionResult } from './expressions/tsexpressionresult';
+import { TableCallValues } from "./tablecallvalues";
+import EvaluationContext from "./expressions/evaluationcontext";
+import { TSExpressionResult } from "./expressions/tsexpressionresult";
 
 /**
  * Result of a Tablesmith call evalutation, can contain one or many results
  * from the evaluation of the same table.
  */
 export default class CallResult {
-  results: { evalcontext: EvaluationContext; result: TSExpressionResult }[] = [];
+  results: { evalcontext: EvaluationContext; result: TSExpressionResult }[] =
+    [];
   tableCallValues: TableCallValues | undefined;
   call: string | undefined;
-  errorMessage = '';
+  errorMessage = "";
   constructor(callValues: TableCallValues | string) {
-    if (typeof callValues === 'string') this.call = callValues;
+    if (typeof callValues === "string") this.call = callValues;
     else this.tableCallValues = callValues;
   }
 

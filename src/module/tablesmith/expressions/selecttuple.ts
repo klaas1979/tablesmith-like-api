@@ -1,4 +1,4 @@
-import TSExpression from './tsexpression';
+import TSExpression from "./tsexpression";
 
 /**
  * Holds a single Tuple of a Key value pair for Select.

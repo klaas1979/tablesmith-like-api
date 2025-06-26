@@ -1,15 +1,20 @@
-import { TSTable } from './tstable';
-import TSParserFactory from './parser/tsparserfactory';
-import GroupCallModifierTerm from './expressions/terms/groupcallmodifierterm';
-import { tstables } from './tstables';
-import { tableparser } from './parser/tableparser';
-import { callparser } from './parser/callparser';
-import { html2text } from './parser/html2text';
-import { TableCallValues } from './tablecallvalues';
-import CallResult from './callresult';
-import EvaluationContext from './expressions/evaluationcontext';
-import { InputListCallback, InputTextCallback, MsgCallback, StatusCallback } from './inputcallbacktypes';
-import { DSStores } from './dsstore/dsstores';
+import { TSTable } from "./tstable";
+import TSParserFactory from "./parser/tsparserfactory";
+import GroupCallModifierTerm from "./expressions/terms/groupcallmodifierterm";
+import { tstables } from "./tstables";
+import { tableparser } from "./parser/tableparser";
+import { callparser } from "./parser/callparser";
+import { html2text } from "./parser/html2text";
+import { TableCallValues } from "./tablecallvalues";
+import CallResult from "./callresult";
+import EvaluationContext from "./expressions/evaluationcontext";
+import {
+  InputListCallback,
+  InputTextCallback,
+  MsgCallback,
+  StatusCallback,
+} from "./inputcallbacktypes";
+import { DSStores } from "./dsstore/dsstores";
 
 /**
  * The Tablesmith class to setup the Tablesmith environment, contains all parsed tables and provides needed functionality
@@ -46,15 +51,27 @@ class Tablesmith {
         throw Error(
           `TSTable for name='${tableCallValues.tablename}' does not contain Group='${tableCallValues.groupname}'! call was '${call}'`,
         );
-      const modifier = GroupCallModifierTerm.create(tableCallValues.modifier, tableCallValues.modifierValue);
+      const modifier = GroupCallModifierTerm.create(
+        tableCallValues.modifier,
+        tableCallValues.modifierValue,
+      );
       const result = new CallResult(tableCallValues);
       for (let count = 0; count < tableCallValues.rollCount; count++) {
         const evalcontext = this.createEvaluationContext();
         evalcontext.pushCurrentCallTablename(tableCallValues.tablename);
         if (tableCallValues.parameters)
-          tableCallValues.table?.setParametersForEvaluationByIndex(evalcontext, tableCallValues.parameters);
-        tableCallValues.table?.setParametersForEvaluationByName(evalcontext, parameters);
-        result.push(evalcontext, await tableCallValues.group.roll(evalcontext, modifier));
+          tableCallValues.table?.setParametersForEvaluationByIndex(
+            evalcontext,
+            tableCallValues.parameters,
+          );
+        tableCallValues.table?.setParametersForEvaluationByName(
+          evalcontext,
+          parameters,
+        );
+        result.push(
+          evalcontext,
+          await tableCallValues.group.roll(evalcontext, modifier),
+        );
       }
       return result;
     } catch (error) {
@@ -74,14 +91,18 @@ class Tablesmith {
     const tableCallValues = this._createCallValues(call);
     tableCallValues.table = this.tableForName(tableCallValues.tablename);
     if (!tableCallValues.table)
-      throw Error(`TSTable for name='${tableCallValues.tablename}' not defined! Expression was '${call}'`);
+      throw Error(
+        `TSTable for name='${tableCallValues.tablename}' not defined! Expression was '${call}'`,
+      );
     tableCallValues.tablename = tableCallValues.table.name; // ensure correct case
-    tableCallValues.group = tableCallValues.table.groupForName(tableCallValues.groupname);
+    tableCallValues.group = tableCallValues.table.groupForName(
+      tableCallValues.groupname,
+    );
     return tableCallValues;
   }
 
   private _createCallValues(call: TableCallValues | string): TableCallValues {
-    if (typeof call == 'string') {
+    if (typeof call == "string") {
       const callValues = new TableCallValues();
       callparser.parse(call, callValues);
       return callValues;
@@ -97,10 +118,13 @@ class Tablesmith {
   createEvaluationContext(): EvaluationContext {
     const context = new EvaluationContext();
     tstables.prepareEvaluationContext(context);
-    if (this.inputListCallback) context.registerInputListCallback(this.inputListCallback);
-    if (this.inputTextCallback) context.registerInputTextCallback(this.inputTextCallback);
+    if (this.inputListCallback)
+      context.registerInputListCallback(this.inputListCallback);
+    if (this.inputTextCallback)
+      context.registerInputTextCallback(this.inputTextCallback);
     if (this.msgCallback) context.registerMsgCallback(this.msgCallback);
-    if (this.statusCallback) context.registerStatusCallback(this.statusCallback);
+    if (this.statusCallback)
+      context.registerStatusCallback(this.statusCallback);
     if (this.dsStores) context.registerDSStores(this.dsStores);
     return context;
   }
@@ -116,7 +140,7 @@ class Tablesmith {
     foldername: string,
     filename: string,
     fileContent: string,
-    contentType: 'plain' | 'html' = 'plain',
+    contentType: "plain" | "html" = "plain",
   ): TSTable {
     const tstable = new TSTable(foldername, _stripPathAndExtensions(filename));
     const content = _convertContentType(fileContent, contentType);
@@ -180,7 +204,7 @@ class Tablesmith {
 }
 
 function _stripPathAndExtensions(filename: string): string {
-  return filename.trim().replace('.tab', '');
+  return filename.trim().replace(".tab", "");
 }
 
 /**
@@ -188,15 +212,15 @@ function _stripPathAndExtensions(filename: string): string {
  * @param content to convert to plain text.
  * @param type of input content needed to select converter.
  */
-function _convertContentType(content: string, type: 'plain' | 'html'): string {
+function _convertContentType(content: string, type: "plain" | "html"): string {
   let converted = content;
-  if (type == 'html') {
+  if (type == "html") {
     let replaced = html2text.convert(content);
     // replace nbsp char 160 to normal space char -> for matching in grammar
-    replaced = replaced.replace(String.fromCharCode(160), ' ');
+    replaced = replaced.replace(String.fromCharCode(160), " ");
     do {
       converted = replaced;
-      replaced = converted.replace('\n\n', '\n');
+      replaced = converted.replace("\n\n", "\n");
     } while (converted != replaced);
   }
   return converted;

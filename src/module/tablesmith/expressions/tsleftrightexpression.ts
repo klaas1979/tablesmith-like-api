@@ -1,7 +1,10 @@
-import EvaluationContext from './evaluationcontext';
-import { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import TSExpressions from './tsexpressions';
+import EvaluationContext from "./evaluationcontext";
+import { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import TSExpressions from "./tsexpressions";
 
 /**
  * Left and Right Function.
@@ -10,7 +13,11 @@ export default class TSLeftRightExpression extends BaseTSExpression {
   name: string;
   numberExpression: TSExpressions;
   textExpression: TSExpressions;
-  constructor(name: string, numberExpression: TSExpressions, textExpression: TSExpressions) {
+  constructor(
+    name: string,
+    numberExpression: TSExpressions,
+    textExpression: TSExpressions,
+  ) {
     super();
     this.name = name;
     this.numberExpression = numberExpression;
@@ -21,16 +28,18 @@ export default class TSLeftRightExpression extends BaseTSExpression {
     const text = (await this.textExpression.evaluate(evalcontext)).asString();
     const length = text.length;
     if (number < 0 || number > length)
-      throw Error(`Cannot get '${this.name}' number '${number}' out of bounds 0-${length}`);
+      throw Error(
+        `Cannot get '${this.name}' number '${number}' out of bounds 0-${length}`,
+      );
     let result;
     switch (this.name) {
-      case 'Char':
+      case "Char":
         result = text.slice(number - 1, number);
         break;
-      case 'Left':
+      case "Left":
         result = text.slice(0, number);
         break;
-      case 'Right':
+      case "Right":
         result = text.slice(length - number);
         break;
       default:

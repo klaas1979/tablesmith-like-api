@@ -1,4 +1,4 @@
-import type TSParserFactory from './tsparserfactory';
+import type TSParserFactory from "./tsparserfactory";
 
 declare function parse(
   table: string,

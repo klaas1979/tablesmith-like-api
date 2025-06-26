@@ -1,6 +1,6 @@
-import EvaluationContext from './evaluationcontext';
-import TSExpression from './tsexpression';
-import TSInputTextExpression from './tsinputtextexpression';
+import EvaluationContext from "./evaluationcontext";
+import TSExpression from "./tsexpression";
+import TSInputTextExpression from "./tsinputtextexpression";
 
 /**
  * Tablesmith expressions result is the result a single expression evaluates to. It provides
@@ -78,7 +78,6 @@ export interface TSExpressionResult {
  * Simple Base implementation with some convenience methods implemented.
  */
 class BaseTSExpressionResult implements TSExpressionResult {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async reroll(): Promise<void> {
     // empty
   }
@@ -86,7 +85,7 @@ class BaseTSExpressionResult implements TSExpressionResult {
     return this;
   }
   isEmpty(): boolean {
-    throw Error('Not implemented, needs to be defined in subclass!');
+    throw Error("Not implemented, needs to be defined in subclass!");
   }
   isRerollable(): boolean {
     return false;
@@ -101,19 +100,21 @@ class BaseTSExpressionResult implements TSExpressionResult {
     return false;
   }
   asString(): string {
-    throw Error('Not implemented, needs to be defined in subclass!');
+    throw Error("Not implemented, needs to be defined in subclass!");
   }
   trim(): string {
     return this.asString().trim();
   }
   asNumber(): number {
     const num = Number.parseFloat(this.asString());
-    if (Number.isNaN(num)) throw Error(`Could not parse number as float '${this.asString()}'!`);
+    if (Number.isNaN(num))
+      throw Error(`Could not parse number as float '${this.asString()}'!`);
     return num;
   }
   asInt(): number {
     const num = Number.parseInt(this.asString());
-    if (Number.isNaN(num)) throw Error(`Could not parse number as int '${this.asString()}'!`);
+    if (Number.isNaN(num))
+      throw Error(`Could not parse number as int '${this.asString()}'!`);
     return num;
   }
 }
@@ -121,7 +122,10 @@ class BaseTSExpressionResult implements TSExpressionResult {
 /**
  * Single results are the leaves of the tables, normally plain text.
  */
-export class SingleTSExpressionResult extends BaseTSExpressionResult implements TSExpressionResult {
+export class SingleTSExpressionResult
+  extends BaseTSExpressionResult
+  implements TSExpressionResult
+{
   result: string;
   constructor(result: string | number) {
     super();
@@ -141,7 +145,10 @@ export class SingleTSExpressionResult extends BaseTSExpressionResult implements 
 /**
  * Single results are the leaves of the tables, normally plain text.
  */
-export class NoteTSExpressionResult extends BaseTSExpressionResult implements TSExpressionResult {
+export class NoteTSExpressionResult
+  extends BaseTSExpressionResult
+  implements TSExpressionResult
+{
   text: TSExpressionResult;
   inputTextExpression: TSInputTextExpression;
   uuid: string | undefined;
@@ -168,7 +175,7 @@ export class NoteTSExpressionResult extends BaseTSExpressionResult implements TS
   }
   async reroll(): Promise<void> {
     if (this.text) {
-      if (!this.evalcontext) throw Error('evalcontext not set for note!');
+      if (!this.evalcontext) throw Error("evalcontext not set for note!");
       this.text = await this.inputTextExpression.evaluate(this.evalcontext);
     }
   }
@@ -179,13 +186,20 @@ export class NoteTSExpressionResult extends BaseTSExpressionResult implements TS
  * If reroll is not set the object acts as a collection for compatibility reasons.
  * The other result may be a TSExpressionResultCollection.
  */
-export class RerollableTSExpressionResult extends BaseTSExpressionResult implements TSExpressionResult {
+export class RerollableTSExpressionResult
+  extends BaseTSExpressionResult
+  implements TSExpressionResult
+{
   result: TSExpressionResult;
   results: TSExpressionResult[];
   expression: TSExpression | undefined;
   uuid: string | undefined;
   evalcontext: EvaluationContext | undefined;
-  constructor(evalcontext: EvaluationContext, result: TSExpressionResult, expression: TSExpression | undefined) {
+  constructor(
+    evalcontext: EvaluationContext,
+    result: TSExpressionResult,
+    expression: TSExpression | undefined,
+  ) {
     super();
     this.expression = expression;
     this.result = result;
@@ -210,19 +224,23 @@ export class RerollableTSExpressionResult extends BaseTSExpressionResult impleme
   async reroll(): Promise<void> {
     this.evalcontext?.setToReroll();
     if (this.expression) {
-      if (!this.evalcontext) throw Error('evalcontext not set for rerollable!');
+      if (!this.evalcontext) throw Error("evalcontext not set for rerollable!");
       this.result = await this.expression.evaluate(this.evalcontext);
       const rerollableResult = this.result as RerollableTSExpressionResult;
       this.result = rerollableResult.result;
       this.results = [this.result];
-    } else throw Error('Rerollable result cannot be rerolled, missing expression');
+    } else
+      throw Error("Rerollable result cannot be rerolled, missing expression");
   }
 }
 
 /**
  * A collection of TSExpression Results.
  */
-export class TSExpressionResultCollection extends BaseTSExpressionResult implements TSExpressionResult {
+export class TSExpressionResultCollection
+  extends BaseTSExpressionResult
+  implements TSExpressionResult
+{
   results: TSExpressionResult[];
   constructor() {
     super();
@@ -242,7 +260,7 @@ export class TSExpressionResultCollection extends BaseTSExpressionResult impleme
           !result._getLast()?.isNote()
         ) {
           let prev = result.pop()?.asString();
-          prev = prev === undefined ? '' : prev;
+          prev = prev === undefined ? "" : prev;
           result.addResult(new SingleTSExpressionResult(prev + r.asString()));
         } else result.addResult(r);
       }
@@ -257,7 +275,7 @@ export class TSExpressionResultCollection extends BaseTSExpressionResult impleme
     return this.results.length === 0;
   }
   asString(): string {
-    let result = '';
+    let result = "";
     for (const r of this.results) {
       result += r.asString();
     }

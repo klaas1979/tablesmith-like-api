@@ -1,6 +1,9 @@
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { SingleTSExpressionResult, TSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  SingleTSExpressionResult,
+  TSExpressionResult,
+} from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
 
 /**
  * Class for TS-Function DSCalc, getting size of Store.
@@ -9,24 +12,34 @@ export default class TSDSCalcExpression extends BaseTSExpression {
   private storeVariableExpression: TSExpression;
   private operationExpression: TSExpression;
   private fieldExpression: TSExpression;
-  constructor(storeVariableExpression: TSExpression, operationExpression: TSExpression, fieldExpression: TSExpression) {
+  constructor(
+    storeVariableExpression: TSExpression,
+    operationExpression: TSExpression,
+    fieldExpression: TSExpression,
+  ) {
     super();
     this.storeVariableExpression = storeVariableExpression;
     this.operationExpression = operationExpression;
     this.fieldExpression = fieldExpression;
   }
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
-    const variable = (await this.storeVariableExpression.evaluate(evalcontext)).asString();
+    const variable = (
+      await this.storeVariableExpression.evaluate(evalcontext)
+    ).asString();
     const store = evalcontext.readStores.get(variable);
     if (!store) throw Error(`No Datastore read under variable '${variable}'`);
-    const operation = (await this.operationExpression.evaluate(evalcontext)).asString();
+    const operation = (
+      await this.operationExpression.evaluate(evalcontext)
+    ).asString();
     const field = (await this.fieldExpression.evaluate(evalcontext)).asString();
-    let result = store.fieldValues(field).reduce((sum, current) => sum + Number.parseFloat(current), 0.0);
+    let result = store
+      .fieldValues(field)
+      .reduce((sum, current) => sum + Number.parseFloat(current), 0.0);
     switch (operation) {
-      case 'Avg':
+      case "Avg":
         if (store.size() > 0) result = result / store.size();
         break;
-      case 'Sum':
+      case "Sum":
         // already calculated
         break;
       default:

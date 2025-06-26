@@ -1,7 +1,10 @@
-import TSGroup from '../tsgroup';
-import EvaluationContext from './evaluationcontext';
-import { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
+import TSGroup from "../tsgroup";
+import EvaluationContext from "./evaluationcontext";
+import { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
 
 /**
  * Simple Text Expression as value of a Range in a Group or part of the value, i.e. prefix or suffix to a TermExpression.

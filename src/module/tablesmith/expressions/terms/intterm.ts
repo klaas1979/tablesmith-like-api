@@ -1,6 +1,9 @@
-import EvaluationContext from '../evaluationcontext';
-import { BaseTSExpression } from '../tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from '../tsexpressionresult';
+import EvaluationContext from "../evaluationcontext";
+import { BaseTSExpression } from "../tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "../tsexpressionresult";
 
 /**
  * Represents an Integer number as Term.

@@ -1,6 +1,9 @@
-import EvaluationContext from './evaluationcontext';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
+import EvaluationContext from "./evaluationcontext";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
 
 /**
  * Simple Color Expression that colors an output part.
@@ -17,7 +20,9 @@ export default class TSColorExpression extends BaseTSExpression {
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
     const color = (await this.colorExpression.evaluate(evalcontext)).asString();
     const text = (await this.textExpression.evaluate(evalcontext)).asString();
-    return new SingleTSExpressionResult(`<span style="color: ${color}">${text}</span>`);
+    return new SingleTSExpressionResult(
+      `<span style="color: ${color}">${text}</span>`,
+    );
   }
 
   getExpression(): string {

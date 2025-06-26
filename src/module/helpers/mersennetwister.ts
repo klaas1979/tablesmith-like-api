@@ -71,7 +71,10 @@ class MersenneTwister {
 
     for (this.mti = 1; this.mti < this.N; this.mti++) {
       s = this.mt[this.mti - 1] ^ (this.mt[this.mti - 1] >>> 30);
-      this.mt[this.mti] = ((((s & 0xffff0000) >>> 16) * 1812433253) << 16) + (s & 0x0000ffff) * 1812433253 + this.mti;
+      this.mt[this.mti] =
+        ((((s & 0xffff0000) >>> 16) * 1812433253) << 16) +
+        (s & 0x0000ffff) * 1812433253 +
+        this.mti;
       this.mt[this.mti] >>>= 0;
     }
     return seed;
@@ -96,7 +99,11 @@ class MersenneTwister {
       s = this.mt[i - 1] ^ (this.mt[i - 1] >>> 30);
 
       this.mt[i] =
-        (this.mt[i] ^ (((((s & 0xffff0000) >>> 16) * 1664525) << 16) + (s & 0x0000ffff) * 1664525)) + vector[j] + j;
+        (this.mt[i] ^
+          (((((s & 0xffff0000) >>> 16) * 1664525) << 16) +
+            (s & 0x0000ffff) * 1664525)) +
+        vector[j] +
+        j;
       this.mt[i] >>>= 0;
       i++;
       j++;
@@ -112,7 +119,10 @@ class MersenneTwister {
     for (k = this.N - 1; k; k--) {
       s = this.mt[i - 1] ^ (this.mt[i - 1] >>> 30);
       this.mt[i] =
-        (this.mt[i] ^ (((((s & 0xffff0000) >>> 16) * 1566083941) << 16) + (s & 0x0000ffff) * 1566083941)) - i;
+        (this.mt[i] ^
+          (((((s & 0xffff0000) >>> 16) * 1566083941) << 16) +
+            (s & 0x0000ffff) * 1566083941)) -
+        i;
       this.mt[i] >>>= 0;
       i++;
       if (i >= this.N) {
@@ -132,7 +142,6 @@ class MersenneTwister {
   int(): number {
     let y,
       kk,
-      // eslint-disable-next-line prefer-const
       mag01 = [0, this.MATRIX_A];
 
     if (this.mti >= this.N) {
@@ -141,16 +150,21 @@ class MersenneTwister {
       }
 
       for (kk = 0; kk < this.N - this.M; kk++) {
-        y = (this.mt[kk] & this.UPPER_MASK) | (this.mt[kk + 1] & this.LOWER_MASK);
+        y =
+          (this.mt[kk] & this.UPPER_MASK) | (this.mt[kk + 1] & this.LOWER_MASK);
         this.mt[kk] = this.mt[kk + this.M] ^ (y >>> 1) ^ mag01[y & 1];
       }
 
       for (; kk < this.N - 1; kk++) {
-        y = (this.mt[kk] & this.UPPER_MASK) | (this.mt[kk + 1] & this.LOWER_MASK);
-        this.mt[kk] = this.mt[kk + (this.M - this.N)] ^ (y >>> 1) ^ mag01[y & 1];
+        y =
+          (this.mt[kk] & this.UPPER_MASK) | (this.mt[kk + 1] & this.LOWER_MASK);
+        this.mt[kk] =
+          this.mt[kk + (this.M - this.N)] ^ (y >>> 1) ^ mag01[y & 1];
       }
 
-      y = (this.mt[this.N - 1] & this.UPPER_MASK) | (this.mt[0] & this.LOWER_MASK);
+      y =
+        (this.mt[this.N - 1] & this.UPPER_MASK) |
+        (this.mt[0] & this.LOWER_MASK);
       this.mt[this.N - 1] = this.mt[this.M - 1] ^ (y >>> 1) ^ mag01[y & 1];
       this.mti = 0;
     }

@@ -1,7 +1,10 @@
-import EvaluationContext from './evaluationcontext';
-import { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import TSExpressions from './tsexpressions';
+import EvaluationContext from "./evaluationcontext";
+import { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import TSExpressions from "./tsexpressions";
 
 /**
  * Simple Text changing functions.
@@ -18,29 +21,29 @@ export default class TSTextTransformExpression extends BaseTSExpression {
     const text = (await this.textExpression.evaluate(evalcontext)).asString();
     let result;
     switch (this.name) {
-      case 'AorAn':
+      case "AorAn":
         result = this.isVowelStart(text) ? `an ${text}` : `a ${text}`;
         break;
-      case 'Cap':
+      case "Cap":
         result = text.charAt(0).toUpperCase() + text.slice(1);
         break;
-      case 'CapEachWord':
+      case "CapEachWord":
         result = this.capEachWord(text);
         break;
-      case 'LCase':
+      case "LCase":
         result = text.toLowerCase();
         break;
-      case 'Length':
+      case "Length":
         result = text.length;
         break;
-      case 'Trim':
+      case "Trim":
         result = text.trim();
         break;
-      case 'UCase':
+      case "UCase":
         result = text.toUpperCase();
         break;
-      case 'VowelStart':
-        result = this.isVowelStart(text) ? '1' : '0';
+      case "VowelStart":
+        result = this.isVowelStart(text) ? "1" : "0";
         break;
       default:
         throw Error(`Unknown function '${this.name}'`);
@@ -50,11 +53,11 @@ export default class TSTextTransformExpression extends BaseTSExpression {
 
   private capEachWord(text: string): string {
     return text
-      .split(' ')
+      .split(" ")
       .map((word) => {
         return word.charAt(0).toUpperCase() + word.slice(1);
       })
-      .join(' ');
+      .join(" ");
   }
 
   private isVowelStart(text: string): boolean {

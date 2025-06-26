@@ -1,6 +1,6 @@
-import TSGroup from '../tsgroup';
-import EvaluationContext from './evaluationcontext';
-import { TSExpressionResult } from './tsexpressionresult';
+import TSGroup from "../tsgroup";
+import EvaluationContext from "./evaluationcontext";
+import { TSExpressionResult } from "./tsexpressionresult";
 
 /**
  * Tablesmith expressions make up the values of a Range. If a Range is rolled the TSExpression
@@ -43,10 +43,10 @@ export class BaseTSExpression implements TSExpression {
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
-    throw Error('Method not implemented.');
+    throw Error("Method not implemented.");
   }
   getExpression(): string {
-    throw Error('Method not implemented.');
+    throw Error("Method not implemented.");
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   setGroup(group: TSGroup): void {

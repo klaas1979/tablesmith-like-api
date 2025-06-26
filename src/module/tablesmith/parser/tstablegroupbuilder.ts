@@ -1,77 +1,77 @@
-import TSGroup from '../tsgroup';
-import TSRange from '../tsrange';
-import TSExpression from '../expressions/tsexpression';
-import TSIfExpression from '../expressions/tsifexpression';
-import TSExpressions from '../expressions/tsexpressions';
-import TSLogicalExpression from '../expressions/tslogicalexpression';
-import BooleanComparison from '../expressions/booleancomparison';
-import TSWhileExpression from '../expressions/tswhileexpression';
-import TSLoopExpression from '../expressions/tsloopexpression';
-import TSSelectExpression from '../expressions/tsselectexpression';
-import SelectTuple from '../expressions/selecttuple';
-import TSMathAbsExpression from '../expressions/tstmathabsexpression';
-import TSMathCeilExpression from '../expressions/tstmathceilexpression';
-import TSMathFloorExpression from '../expressions/tstmathfloorexpression';
-import TSMathRoundExpression from '../expressions/tstmathroundexpression';
-import TSMathTruncExpression from '../expressions/tstmathtruncexpression';
-import TSMathMinExpression from '../expressions/tstmathminexpression';
-import TSMathMaxExpression from '../expressions/tstmathmaxexpression';
-import TSMathPowerExpression from '../expressions/tstmathpowerexpression';
-import TSMathModExpression from '../expressions/tstmathmodexpression';
-import TSMathSqrtExpression from '../expressions/tstmathsqrtexpression';
-import TSIsNumberExpression from '../expressions/tsisnumberexpression';
-import { TSTable } from '../tstable';
-import TSGroupLockExpression from '../expressions/tsgrouplockexpression';
-import TSGroupCountExpression from '../expressions/tsgroupcountexpression';
-import TSGroupResetExpression from '../expressions/tsgroupresetexpression';
-import Stack from './stack';
-import StackItem from './stackitem';
-import STACK_TYPE from './stacktype';
-import TSLastRollExpression from '../expressions/tslastrollexpression';
-import TSGroupRangeValueExpression from '../expressions/tsgrouprangevaluexpression';
-import TSVariableSetExpression from '../expressions/tsvariablesetexpression';
-import TSVariableGetExpression from '../expressions/tsvariablegetexpression';
-import TSLineExpression from '../expressions/tslineexpression';
-import TSNewlineExpression from '../expressions/tsnewlineexpression';
-import TSGroupCallExpression from '../expressions/tsgroupcallexpression';
-import GroupCallModifierTerm from '../expressions/terms/groupcallmodifierterm';
-import TSParamExpression from '../expressions/tsparamexpression';
-import TSDiceCalcExpression from '../expressions/terms/tsdicecalcexpression';
-import PlusTerm from '../expressions/terms/plusterm';
-import MinusTerm from '../expressions/terms/minusterm';
-import MultTerm from '../expressions/terms/multterm';
-import DivTerm from '../expressions/terms/divterm';
-import InnerDiceTerm from '../expressions/terms/innerdiceterm';
-import BracketTerm from '../expressions/terms/bracketterm';
-import TSInputTextExpression from '../expressions/tsinputtextexpression';
-import TSMsgExpression from '../expressions/tsmsgexpression';
-import TSInputListExpression from '../expressions/tsinputlistexpression';
-import TSGenerateExpression from '../expressions/tsgenerateexpression';
-import TSDSCountExpression from '../expressions/tsdscountexpression';
-import TSDSCreateExpression from '../expressions/tsdscreateexpression';
-import DSFieldExpression from '../expressions/dsfieldexpression';
-import TSDSGetExpression from '../expressions/tsdsgetexpression';
-import TSDSStoreExpression from '../expressions/tsdsstoreexpression';
-import TSDSAddExpression from '../expressions/tsdsaddexpression';
-import TSDSSetExpression from '../expressions/tsdssetexpression';
-import TSDSCalcExpression from '../expressions/tsdscalcexpression';
-import TSDSRandomizeExpression from '../expressions/tsdsrandomizeexpression';
-import TSDSRemoveExpression from '../expressions/tsdsremoveexpression';
-import TSDSFindExpression from '../expressions/tsdsfindexpression';
-import DSFieldCompareExpression from '../expressions/dsfieldcompareexpression';
-import TSFormatExpression from '../expressions/tsformatexpression';
-import TSColorExpression from '../expressions/tscolorexpression';
-import TSPictureExpression from '../expressions/tspictureexpression';
-import TSFindExpression from '../expressions/tsfindexpression';
-import TSReplaceExpression from '../expressions/tsreplaceexpression';
-import TSTextTransformExpression from '../expressions/tstexttransformexpression';
-import { normalizeCase } from './tsfunctionnames';
-import TSStatusExpression from '../expressions/tsstatusexpression';
-import TSNoteExpression from '../expressions/tsnoteexpression';
-import TSLeftRightExpression from '../expressions/tsleftrightexpression';
-import TSMidExpression from '../expressions/tsmidtexpression';
-import TSSplitExpression from '../expressions/tssplitexpression';
-import TSDSReadOrCreateExpression from '../expressions/tsdsreadorcreateexpression';
+import TSGroup from "../tsgroup";
+import TSRange from "../tsrange";
+import TSExpression from "../expressions/tsexpression";
+import TSIfExpression from "../expressions/tsifexpression";
+import TSExpressions from "../expressions/tsexpressions";
+import TSLogicalExpression from "../expressions/tslogicalexpression";
+import BooleanComparison from "../expressions/booleancomparison";
+import TSWhileExpression from "../expressions/tswhileexpression";
+import TSLoopExpression from "../expressions/tsloopexpression";
+import TSSelectExpression from "../expressions/tsselectexpression";
+import SelectTuple from "../expressions/selecttuple";
+import TSMathAbsExpression from "../expressions/tstmathabsexpression";
+import TSMathCeilExpression from "../expressions/tstmathceilexpression";
+import TSMathFloorExpression from "../expressions/tstmathfloorexpression";
+import TSMathRoundExpression from "../expressions/tstmathroundexpression";
+import TSMathTruncExpression from "../expressions/tstmathtruncexpression";
+import TSMathMinExpression from "../expressions/tstmathminexpression";
+import TSMathMaxExpression from "../expressions/tstmathmaxexpression";
+import TSMathPowerExpression from "../expressions/tstmathpowerexpression";
+import TSMathModExpression from "../expressions/tstmathmodexpression";
+import TSMathSqrtExpression from "../expressions/tstmathsqrtexpression";
+import TSIsNumberExpression from "../expressions/tsisnumberexpression";
+import { TSTable } from "../tstable";
+import TSGroupLockExpression from "../expressions/tsgrouplockexpression";
+import TSGroupCountExpression from "../expressions/tsgroupcountexpression";
+import TSGroupResetExpression from "../expressions/tsgroupresetexpression";
+import Stack from "./stack";
+import StackItem from "./stackitem";
+import STACK_TYPE from "./stacktype";
+import TSLastRollExpression from "../expressions/tslastrollexpression";
+import TSGroupRangeValueExpression from "../expressions/tsgrouprangevaluexpression";
+import TSVariableSetExpression from "../expressions/tsvariablesetexpression";
+import TSVariableGetExpression from "../expressions/tsvariablegetexpression";
+import TSLineExpression from "../expressions/tslineexpression";
+import TSNewlineExpression from "../expressions/tsnewlineexpression";
+import TSGroupCallExpression from "../expressions/tsgroupcallexpression";
+import GroupCallModifierTerm from "../expressions/terms/groupcallmodifierterm";
+import TSParamExpression from "../expressions/tsparamexpression";
+import TSDiceCalcExpression from "../expressions/terms/tsdicecalcexpression";
+import PlusTerm from "../expressions/terms/plusterm";
+import MinusTerm from "../expressions/terms/minusterm";
+import MultTerm from "../expressions/terms/multterm";
+import DivTerm from "../expressions/terms/divterm";
+import InnerDiceTerm from "../expressions/terms/innerdiceterm";
+import BracketTerm from "../expressions/terms/bracketterm";
+import TSInputTextExpression from "../expressions/tsinputtextexpression";
+import TSMsgExpression from "../expressions/tsmsgexpression";
+import TSInputListExpression from "../expressions/tsinputlistexpression";
+import TSGenerateExpression from "../expressions/tsgenerateexpression";
+import TSDSCountExpression from "../expressions/tsdscountexpression";
+import TSDSCreateExpression from "../expressions/tsdscreateexpression";
+import DSFieldExpression from "../expressions/dsfieldexpression";
+import TSDSGetExpression from "../expressions/tsdsgetexpression";
+import TSDSStoreExpression from "../expressions/tsdsstoreexpression";
+import TSDSAddExpression from "../expressions/tsdsaddexpression";
+import TSDSSetExpression from "../expressions/tsdssetexpression";
+import TSDSCalcExpression from "../expressions/tsdscalcexpression";
+import TSDSRandomizeExpression from "../expressions/tsdsrandomizeexpression";
+import TSDSRemoveExpression from "../expressions/tsdsremoveexpression";
+import TSDSFindExpression from "../expressions/tsdsfindexpression";
+import DSFieldCompareExpression from "../expressions/dsfieldcompareexpression";
+import TSFormatExpression from "../expressions/tsformatexpression";
+import TSColorExpression from "../expressions/tscolorexpression";
+import TSPictureExpression from "../expressions/tspictureexpression";
+import TSFindExpression from "../expressions/tsfindexpression";
+import TSReplaceExpression from "../expressions/tsreplaceexpression";
+import TSTextTransformExpression from "../expressions/tstexttransformexpression";
+import { normalizeCase } from "./tsfunctionnames";
+import TSStatusExpression from "../expressions/tsstatusexpression";
+import TSNoteExpression from "../expressions/tsnoteexpression";
+import TSLeftRightExpression from "../expressions/tsleftrightexpression";
+import TSMidExpression from "../expressions/tsmidtexpression";
+import TSSplitExpression from "../expressions/tssplitexpression";
+import TSDSReadOrCreateExpression from "../expressions/tsdsreadorcreateexpression";
 
 /**
  * Group Builder is the main helper for Tablesmith parsing to hold togehter the context of a single TSGroup
@@ -111,9 +111,9 @@ class TSTableGroupBuilder {
    * @param operator of the math term.
    */
   addMathTerm(operator: string): void {
-    if (['+', '-'].includes(operator)) {
+    if (["+", "-"].includes(operator)) {
       this.stack.stackMathSumOperator(operator);
-    } else if (['d', 'D', '*', '/'].includes(operator)) {
+    } else if (["d", "D", "*", "/"].includes(operator)) {
       this.stack.stackMathMultOperator(operator);
     }
     this.stack.stackParameter();
@@ -149,7 +149,10 @@ class TSTableGroupBuilder {
       const operator = stacked.shiftMathMultOperator();
       const b = stacked.pullExpressionsAt(indexB);
       const a = stacked.pullExpressionsAt(indexA);
-      if (!a || !b) throw Error(`Cannot create TSExpression missing terms got a=${a} b=${b}`);
+      if (!a || !b)
+        throw Error(
+          `Cannot create TSExpression missing terms got a=${a} b=${b}`,
+        );
       stacked.stackAt(indexA);
       stacked.pushExpressionTo(indexA, this.createTerm(operator, a, b));
     }
@@ -168,24 +171,31 @@ class TSTableGroupBuilder {
       const operator = stacked.shiftMathSumOperator();
       const b = stacked.pullExpressionsAt(indexB);
       const a = stacked.pullExpressionsAt(indexA);
-      if (!a || !b) throw Error(`Cannot create TSExpression missing terms got a=${a} b=${b}`);
+      if (!a || !b)
+        throw Error(
+          `Cannot create TSExpression missing terms got a=${a} b=${b}`,
+        );
       stacked.stackAt(indexA);
       stacked.pushExpressionTo(indexA, this.createTerm(operator, a, b));
     }
   }
 
-  private createTerm(operator: string, a: TSExpression, b: TSExpression): TSExpression {
+  private createTerm(
+    operator: string,
+    a: TSExpression,
+    b: TSExpression,
+  ): TSExpression {
     switch (operator) {
-      case '+':
+      case "+":
         return new PlusTerm(a, b);
-      case '-':
+      case "-":
         return new MinusTerm(a, b);
-      case '*':
+      case "*":
         return new MultTerm(a, b);
-      case '/':
+      case "/":
         return new DivTerm(a, b);
-      case 'd':
-      case 'D':
+      case "d":
+      case "D":
         return new InnerDiceTerm(a, b);
       default:
         throw Error(`Cannot add math term, unknown operator '${operator}'!`);
@@ -195,10 +205,11 @@ class TSTableGroupBuilder {
   /**
    * Prepares stack for a Variable.
    */
-  startVariable(type: 'set' | 'get') {
+  startVariable(type: "set" | "get") {
     // the parser finds the single % and starts a new variable get, before it backtraces -> need to catch this
-    if (type == 'get' && this.stack.peek().type != STACK_TYPE.VARIABLE_GET) this.stack.startVariable(type);
-    else if (type == 'set') this.stack.startVariable(type);
+    if (type == "get" && this.stack.peek().type != STACK_TYPE.VARIABLE_GET)
+      this.stack.startVariable(type);
+    else if (type == "set") this.stack.startVariable(type);
   }
 
   /**
@@ -235,7 +246,9 @@ class TSTableGroupBuilder {
   private endGroupCall(): TSExpression {
     const stacked = this.stack.pop();
     if (stacked.type != STACK_TYPE.GROUP_CALL)
-      throw Error(`Cannot create group Call type on stack is '${stacked.type}'`);
+      throw Error(
+        `Cannot create group Call type on stack is '${stacked.type}'`,
+      );
     const params = [];
     while (stacked.stackSize() > 1) params.push(stacked.popExpressions());
     const tableAndGroup = stacked.popExpressions();
@@ -244,10 +257,17 @@ class TSTableGroupBuilder {
       const operator = stacked.popString();
       const modifierExpression = params.pop();
       if (!modifierExpression)
-        throw Error(`Cannot create group Call modifier for operator '${operator}', no Expression provided!`);
+        throw Error(
+          `Cannot create group Call modifier for operator '${operator}', no Expression provided!`,
+        );
       modifierTerm = GroupCallModifierTerm.create(operator, modifierExpression);
     }
-    return new TSGroupCallExpression(stacked.rerollable, tableAndGroup, modifierTerm, params.reverse());
+    return new TSGroupCallExpression(
+      stacked.rerollable,
+      tableAndGroup,
+      modifierTerm,
+      params.reverse(),
+    );
   }
 
   /**
@@ -268,7 +288,9 @@ class TSTableGroupBuilder {
         result = this.createVariableSet(stacked);
         break;
       default:
-        throw Error(`Stacked item is not a Variable Expression but '${stacked.type}'`);
+        throw Error(
+          `Stacked item is not a Variable Expression but '${stacked.type}'`,
+        );
     }
     return result;
   }
@@ -285,7 +307,11 @@ class TSTableGroupBuilder {
     const operator = stacked.popString();
     const varNameExpression = stacked.popExpressions();
     this.checkEmpty(stacked);
-    return new TSVariableSetExpression(varNameExpression, operator, valueExpression);
+    return new TSVariableSetExpression(
+      varNameExpression,
+      operator,
+      valueExpression,
+    );
   }
 
   /**
@@ -302,192 +328,201 @@ class TSTableGroupBuilder {
    */
   private endFunction(): TSExpression {
     const stacked = this.stack.pop();
-    if (stacked.type != STACK_TYPE.FUNCTION) throw Error(`Stacked item is not a function but '${stacked.type}'`);
+    if (stacked.type != STACK_TYPE.FUNCTION)
+      throw Error(`Stacked item is not a function but '${stacked.type}'`);
     let result;
     switch (stacked.name) {
-      case 'Abs':
+      case "Abs":
         result = new TSMathAbsExpression(stacked.popExpressions());
         break;
-      case 'And':
+      case "And":
         result = this.createLogicalExpression(stacked);
         break;
-      case 'Bold':
-      case 'Italic':
+      case "Bold":
+      case "Italic":
         result = this.createFormatExpression(stacked);
         break;
-      case 'Calc':
-      case 'Dice':
-        result = new TSDiceCalcExpression(stacked.name, stacked.popExpressions());
+      case "Calc":
+      case "Dice":
+        result = new TSDiceCalcExpression(
+          stacked.name,
+          stacked.popExpressions(),
+        );
         break;
-      case 'AorAn':
-      case 'Cap':
-      case 'CapEachWord':
-      case 'LCase':
-      case 'Length':
-      case 'UCase':
-      case 'Trim':
-      case 'VowelStart':
-        result = new TSTextTransformExpression(stacked.name, stacked.popExpressions());
+      case "AorAn":
+      case "Cap":
+      case "CapEachWord":
+      case "LCase":
+      case "Length":
+      case "UCase":
+      case "Trim":
+      case "VowelStart":
+        result = new TSTextTransformExpression(
+          stacked.name,
+          stacked.popExpressions(),
+        );
         break;
-      case 'Count':
+      case "Count":
         result = this.createCountExpression(stacked);
         break;
-      case 'Ceil':
+      case "Ceil":
         result = new TSMathCeilExpression(stacked.popExpressions());
         break;
-      case 'CR':
+      case "CR":
         stacked.popExpressions();
         result = new TSNewlineExpression();
         break;
-      case 'Color':
+      case "Color":
         result = this.createColorExpression(stacked);
         break;
-      case 'DSCount':
+      case "DSCount":
         result = new TSDSCountExpression(stacked.popExpressions());
         break;
-      case 'DSAdd':
-      case 'DSAddNR':
+      case "DSAdd":
+      case "DSAddNR":
         result = this.createDSAddExpression(stacked);
         break;
-      case 'DSCalc':
+      case "DSCalc":
         result = this.createDSCalcExpression(stacked);
         break;
-      case 'DSCreate':
+      case "DSCreate":
         result = this.createDSCreateExpression(stacked);
         break;
-      case 'DSFind':
+      case "DSFind":
         result = this.createDSFindExpression(stacked);
         break;
-      case 'DSGet':
+      case "DSGet":
         result = this.createDSGetExpression(stacked);
         break;
-      case 'DSSet':
+      case "DSSet":
         result = this.createDSSetExpression(stacked);
         break;
-      case 'DSRandomize':
+      case "DSRandomize":
         result = new TSDSRandomizeExpression(stacked.popExpressions());
         break;
-      case 'DSRemove':
+      case "DSRemove":
         result = this.createDSRemoveExpression(stacked);
         break;
-      case 'DSRead':
-      case 'DSWrite':
+      case "DSRead":
+      case "DSWrite":
         result = this.createDSStoreExpression(stacked);
         break;
-      case 'DSReadOrCreate':
+      case "DSReadOrCreate":
         result = this.createDSReadOrCreateExpression(stacked);
         break;
-      case 'Floor':
+      case "Floor":
         result = new TSMathFloorExpression(stacked.popExpressions());
         break;
-      case 'Find':
+      case "Find":
         result = this.createFindExpression(stacked);
         break;
-      case 'Generate':
+      case "Generate":
         result = this.createGenerateExpression(stacked);
         break;
-      case 'InputList':
+      case "InputList":
         result = this.createInputListExpression(stacked);
         break;
-      case 'InputText':
+      case "InputText":
         result = this.createInputTextExpression(stacked);
         break;
-      case 'IsNumber':
+      case "IsNumber":
         result = this.createIsNumberExpression(stacked);
         break;
-      case 'If':
-      case 'IIf':
+      case "If":
+      case "IIf":
         result = this.createIfExpression(stacked);
         break;
-      case 'LastRoll':
+      case "LastRoll":
         result = this.createLastRollExpression(stacked);
         break;
-      case 'Char':
-      case 'Left':
-      case 'Right':
+      case "Char":
+      case "Left":
+      case "Right":
         result = this.createLeftRightExpression(stacked);
         break;
-      case 'Line':
+      case "Line":
         result = this.createLineExpression(stacked);
         break;
-      case 'Lockout':
+      case "Lockout":
         result = this.createGroupLockExpression(stacked);
         break;
-      case 'Loop':
+      case "Loop":
         result = this.createLoopExpression(stacked);
         break;
-      case 'Min':
+      case "Min":
         result = this.createMathMinMax(stacked);
         break;
-      case 'MinVal':
+      case "MinVal":
         result = this.createGroupRangeValueExpression(stacked);
         break;
-      case 'Max':
+      case "Max":
         result = this.createMathMinMax(stacked);
         break;
-      case 'MaxVal':
+      case "MaxVal":
         result = this.createGroupRangeValueExpression(stacked);
         break;
-      case 'Mid':
+      case "Mid":
         result = this.createMidExpression(stacked);
         break;
-      case 'Mod':
+      case "Mod":
         result = this.createMathMod(stacked);
         break;
-      case 'Msg':
+      case "Msg":
         result = this.createMsgExpression(stacked);
         break;
-      case 'Note':
+      case "Note":
         result = this.createNoteExpression(stacked);
         break;
-      case 'Or':
+      case "Or":
         result = this.createLogicalExpression(stacked);
         break;
-      case 'CommaReplace':
-      case 'Replace':
+      case "CommaReplace":
+      case "Replace":
         result = this.createReplaceExpression(stacked);
         break;
-      case 'Reset':
+      case "Reset":
         result = this.createResetExpression(stacked);
         break;
-      case 'Param':
+      case "Param":
         result = this.createParamExpression(stacked);
         break;
-      case 'Picture':
+      case "Picture":
         result = new TSPictureExpression(stacked.popExpressions());
         break;
-      case 'Power':
+      case "Power":
         result = this.createMathPower(stacked);
         break;
-      case 'Round':
+      case "Round":
         result = this.createMathRound(stacked);
         break;
-      case 'Trunc':
+      case "Trunc":
         result = new TSMathTruncExpression(stacked.popExpressions());
         break;
-      case 'Select':
+      case "Select":
         result = this.createSelectExpression(stacked);
         break;
-      case 'Split':
+      case "Split":
         result = this.createSplitExpression(stacked);
         break;
-      case 'Sqrt':
+      case "Sqrt":
         result = new TSMathSqrtExpression(stacked.popExpressions());
         break;
-      case 'Status':
+      case "Status":
         result = new TSStatusExpression(stacked.popExpressions());
         break;
-      case 'Unlock':
+      case "Unlock":
         result = this.createGroupLockExpression(stacked);
         break;
-      case 'While':
+      case "While":
         result = this.createWhileExpression(stacked);
         break;
-      case 'Xor':
+      case "Xor":
         result = this.createLogicalExpression(stacked);
         break;
       default:
-        throw Error(`Expression Factory for function '${stacked.name}' not defined!`);
+        throw Error(
+          `Expression Factory for function '${stacked.name}' not defined!`,
+        );
     }
     this.checkEmpty(stacked);
     return result;
@@ -510,7 +545,10 @@ class TSTableGroupBuilder {
   }
 
   private createDSAddExpression(data: StackItem): TSDSAddExpression {
-    if (data.stackSize() % 2 === 0) throw Error(`Missing values for DSAdd, if key provided value must be given`);
+    if (data.stackSize() % 2 === 0)
+      throw Error(
+        `Missing values for DSAdd, if key provided value must be given`,
+      );
     const fields: DSFieldExpression[] = [];
     while (data.stackSize() > 1) {
       const value = data.popExpressions();
@@ -518,18 +556,29 @@ class TSTableGroupBuilder {
       fields.push(new DSFieldExpression(field, value));
     }
     const storeVariableExpression = data.popExpressions();
-    return new TSDSAddExpression(data.name, storeVariableExpression, fields.reverse());
+    return new TSDSAddExpression(
+      data.name,
+      storeVariableExpression,
+      fields.reverse(),
+    );
   }
 
   private createDSCalcExpression(data: StackItem): TSDSCalcExpression {
     const fieldExpression = data.popExpressions();
     const operationExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSCalcExpression(storeVariableExpression, operationExpression, fieldExpression);
+    return new TSDSCalcExpression(
+      storeVariableExpression,
+      operationExpression,
+      fieldExpression,
+    );
   }
 
   private createDSSetExpression(data: StackItem): TSDSSetExpression {
-    if (data.stackSize() % 2 === 1) throw Error(`Missing values for DSSet, if key provided value must be given`);
+    if (data.stackSize() % 2 === 1)
+      throw Error(
+        `Missing values for DSSet, if key provided value must be given`,
+      );
     const fields: DSFieldExpression[] = [];
     while (data.stackSize() > 2) {
       const value = data.popExpressions();
@@ -538,11 +587,19 @@ class TSTableGroupBuilder {
     }
     const indexExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSSetExpression(data.name, storeVariableExpression, fields.reverse(), indexExpression);
+    return new TSDSSetExpression(
+      data.name,
+      storeVariableExpression,
+      fields.reverse(),
+      indexExpression,
+    );
   }
 
-  private createDSReadOrCreateExpression(data: StackItem): TSDSReadOrCreateExpression {
-    if (data.stackSize() % 2 === 1) throw Error(`Missing default values for DSReadOrCreate!`);
+  private createDSReadOrCreateExpression(
+    data: StackItem,
+  ): TSDSReadOrCreateExpression {
+    if (data.stackSize() % 2 === 1)
+      throw Error(`Missing default values for DSReadOrCreate!`);
     const fields: DSFieldExpression[] = [];
     while (data.stackSize() > 2) {
       const defaultvalue = data.popExpressions();
@@ -551,11 +608,16 @@ class TSTableGroupBuilder {
     }
     const storenameExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSReadOrCreateExpression(storeVariableExpression, storenameExpression, fields.reverse());
+    return new TSDSReadOrCreateExpression(
+      storeVariableExpression,
+      storenameExpression,
+      fields.reverse(),
+    );
   }
 
   private createDSCreateExpression(data: StackItem): TSDSCreateExpression {
-    if (data.stackSize() % 2 === 0) throw Error(`Missing default values for DSCreate!`);
+    if (data.stackSize() % 2 === 0)
+      throw Error(`Missing default values for DSCreate!`);
     const fields: DSFieldExpression[] = [];
     while (data.stackSize() > 1) {
       const defaultvalue = data.popExpressions();
@@ -567,7 +629,8 @@ class TSTableGroupBuilder {
   }
 
   private createDSFindExpression(data: StackItem): TSDSFindExpression {
-    if (data.stackSize() < 3) throw Error(`Missing finder expressions for DSFind!`);
+    if (data.stackSize() < 3)
+      throw Error(`Missing finder expressions for DSFind!`);
     const fields: DSFieldCompareExpression[] = [];
     while (data.stackSize() > 2) {
       const defaultvalue = data.popExpressions();
@@ -577,55 +640,85 @@ class TSTableGroupBuilder {
     }
     const startIndexExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSFindExpression(storeVariableExpression, startIndexExpression, fields.reverse());
+    return new TSDSFindExpression(
+      storeVariableExpression,
+      startIndexExpression,
+      fields.reverse(),
+    );
   }
 
   private createDSGetExpression(data: StackItem): TSDSGetExpression {
     const fieldNameExpression = data.popExpressions();
     const indexExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSGetExpression(storeVariableExpression, indexExpression, fieldNameExpression);
+    return new TSDSGetExpression(
+      storeVariableExpression,
+      indexExpression,
+      fieldNameExpression,
+    );
   }
 
   private createDSRemoveExpression(data: StackItem): TSDSRemoveExpression {
     const indexExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSRemoveExpression(data.name, storeVariableExpression, indexExpression);
+    return new TSDSRemoveExpression(
+      data.name,
+      storeVariableExpression,
+      indexExpression,
+    );
   }
 
   private createDSStoreExpression(data: StackItem): TSDSStoreExpression {
     const storenameExpression = data.popExpressions();
     const storeVariableExpression = data.popExpressions();
-    return new TSDSStoreExpression(data.name, storeVariableExpression, storenameExpression);
+    return new TSDSStoreExpression(
+      data.name,
+      storeVariableExpression,
+      storenameExpression,
+    );
   }
 
   private createFindExpression(data: StackItem): TSFindExpression {
     const textExpression = data.popExpressions();
     const searchExpression = data.popExpressions();
     const indexExpression = data.popExpressions();
-    return new TSFindExpression(indexExpression, searchExpression, textExpression);
+    return new TSFindExpression(
+      indexExpression,
+      searchExpression,
+      textExpression,
+    );
   }
 
   private createGenerateExpression(data: StackItem): TSGenerateExpression {
     const groupCallExpression = data.popExpressions();
     const textExpression = data.popExpressions();
     const typeExpression = data.popExpressions();
-    return new TSGenerateExpression(typeExpression, textExpression, groupCallExpression);
+    return new TSGenerateExpression(
+      typeExpression,
+      textExpression,
+      groupCallExpression,
+    );
   }
 
   private createIfExpression(data: StackItem): TSIfExpression {
-    const falseVal = data.stackSize() == 4 ? data.popExpressions() : new TSExpressions();
+    const falseVal =
+      data.stackSize() == 4 ? data.popExpressions() : new TSExpressions();
     const trueVal = data.popExpressions();
     const ifExpression2 = data.popExpressions();
     const ifExpression1 = data.popExpressions();
     const operator = data.popString();
-    const booleanComparision = new BooleanComparison(ifExpression1, operator, ifExpression2);
+    const booleanComparision = new BooleanComparison(
+      ifExpression1,
+      operator,
+      ifExpression2,
+    );
     return new TSIfExpression(data.name, booleanComparision, trueVal, falseVal);
   }
 
   private createInputListExpression(data: StackItem): TSInputListExpression {
     const options = [];
-    if (data.stackSize() < 3) throw Error('Cannot create InputList missing Parameters!');
+    if (data.stackSize() < 3)
+      throw Error("Cannot create InputList missing Parameters!");
     while (data.stackSize() > 2) {
       const option = data.popExpressions();
       options.push(option);
@@ -633,7 +726,11 @@ class TSTableGroupBuilder {
     options.reverse();
     const promptExpression = data.popExpressions();
     const defaultValueExpression = data.popExpressions();
-    return new TSInputListExpression(defaultValueExpression, promptExpression, options);
+    return new TSInputListExpression(
+      defaultValueExpression,
+      promptExpression,
+      options,
+    );
   }
 
   private createInputTextExpression(data: StackItem): TSInputTextExpression {
@@ -687,7 +784,11 @@ class TSTableGroupBuilder {
       const ifExpression2 = data.popExpressions();
       const ifExpression1 = data.popExpressions();
       const operator = data.popString();
-      const comparison = new BooleanComparison(ifExpression1, operator, ifExpression2);
+      const comparison = new BooleanComparison(
+        ifExpression1,
+        operator,
+        ifExpression2,
+      );
       comparisons.push(comparison);
     }
     comparisons.reverse();
@@ -702,23 +803,38 @@ class TSTableGroupBuilder {
 
   private createGroupLockExpression(data: StackItem): TSGroupLockExpression {
     const parameters = [];
-    if (data.stackSize() < 2) throw Error('Cannot create Lockout missing parameters!');
+    if (data.stackSize() < 2)
+      throw Error("Cannot create Lockout missing parameters!");
     while (data.stackSize() > 1) {
       const param = data.popExpressions();
       parameters.push(param);
     }
     parameters.reverse();
     const groupExpression = data.popExpressions();
-    return new TSGroupLockExpression(data.name, this.tsTable.getName(), groupExpression, parameters);
+    return new TSGroupLockExpression(
+      data.name,
+      this.tsTable.getName(),
+      groupExpression,
+      parameters,
+    );
   }
 
-  private createGroupRangeValueExpression(data: StackItem): TSGroupRangeValueExpression {
+  private createGroupRangeValueExpression(
+    data: StackItem,
+  ): TSGroupRangeValueExpression {
     const param = data.popExpressions();
     const groupExpression = data.popExpressions();
-    return new TSGroupRangeValueExpression(data.name, this.tsTable.getName(), groupExpression, param);
+    return new TSGroupRangeValueExpression(
+      data.name,
+      this.tsTable.getName(),
+      groupExpression,
+      param,
+    );
   }
 
-  private createMathMinMax(data: StackItem): TSMathMinExpression | TSMathMaxExpression {
+  private createMathMinMax(
+    data: StackItem,
+  ): TSMathMinExpression | TSMathMaxExpression {
     const values: TSExpression[] = [];
     while (data.stackSize() > 0) {
       values.push(data.popExpressions());
@@ -726,14 +842,16 @@ class TSTableGroupBuilder {
     values.reverse();
     let result;
     switch (data.name) {
-      case 'Min':
+      case "Min":
         result = new TSMathMinExpression(values);
         break;
-      case 'Max':
+      case "Max":
         result = new TSMathMaxExpression(values);
         break;
       default:
-        throw Error(`Cannot create math Min or Max unknown function name '${data.name}'`);
+        throw Error(
+          `Cannot create math Min or Max unknown function name '${data.name}'`,
+        );
     }
     return result;
   }
@@ -766,7 +884,12 @@ class TSTableGroupBuilder {
     const textExpression = data.popExpressions();
     const replaceExpression = data.popExpressions();
     const searchExpression = data.popExpressions();
-    return new TSReplaceExpression(data.name, searchExpression, replaceExpression, textExpression);
+    return new TSReplaceExpression(
+      data.name,
+      searchExpression,
+      replaceExpression,
+      textExpression,
+    );
   }
 
   private createResetExpression(data: StackItem): TSGroupResetExpression {
@@ -793,7 +916,8 @@ class TSTableGroupBuilder {
 
   private createSplitExpression(data: StackItem): TSSplitExpression {
     const vars = [];
-    if (data.stackSize() < 3) throw Error('Cannot create Split missing Parameters!');
+    if (data.stackSize() < 3)
+      throw Error("Cannot create Split missing Parameters!");
     while (data.stackSize() > 2) {
       const variable = data.popExpressions();
       vars.push(variable);
@@ -801,7 +925,11 @@ class TSTableGroupBuilder {
     vars.reverse();
     const separatorExpression = data.popExpressions();
     const splitVariableExpressoin = data.popExpressions();
-    return new TSSplitExpression(splitVariableExpressoin, separatorExpression, vars);
+    return new TSSplitExpression(
+      splitVariableExpressoin,
+      separatorExpression,
+      vars,
+    );
   }
 
   private createWhileExpression(data: StackItem): TSWhileExpression {
@@ -812,7 +940,11 @@ class TSTableGroupBuilder {
       const ifExpression2 = data.popExpressions();
       const ifExpression1 = data.popExpressions();
       const operator = data.popString();
-      checkExpression = new BooleanComparison(ifExpression1, operator, ifExpression2);
+      checkExpression = new BooleanComparison(
+        ifExpression1,
+        operator,
+        ifExpression2,
+      );
     } else {
       checkExpression = data.popExpressions();
     }
@@ -824,7 +956,8 @@ class TSTableGroupBuilder {
    * @param expressions to check to contain any data.
    */
   private checkExpressionsNotEmpty(expressions: TSExpressions) {
-    if (expressions.size() == 0) throw Error(`Expressions empty, but should not!`);
+    if (expressions.size() == 0)
+      throw Error(`Expressions empty, but should not!`);
   }
 
   /**
@@ -833,7 +966,9 @@ class TSTableGroupBuilder {
    */
   private checkEmpty(data: StackItem) {
     if (!data.isEmpty())
-      throw Error(`Expression data for ${data.name} retrieved, still data left: '${data.summary()}'`);
+      throw Error(
+        `Expression data for ${data.name} retrieved, still data left: '${data.summary()}'`,
+      );
   }
 
   /**

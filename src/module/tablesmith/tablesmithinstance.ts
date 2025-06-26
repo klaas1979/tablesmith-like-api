@@ -1,4 +1,4 @@
-import Tablesmith from './tablesmith';
+import Tablesmith from "./tablesmith";
 
 /**
  * The static singleton Tablesmith instance used.

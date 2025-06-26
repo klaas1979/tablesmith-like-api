@@ -1,6 +1,6 @@
-import EvaluationContext from '../evaluationcontext';
-import TSExpression, { BaseTSExpression } from '../tsexpression';
-import { TSExpressionResult } from '../tsexpressionresult';
+import EvaluationContext from "../evaluationcontext";
+import TSExpression, { BaseTSExpression } from "../tsexpression";
+import { TSExpressionResult } from "../tsexpressionresult";
 
 export default class TSDiceCalcExpression extends BaseTSExpression {
   functionName: string;

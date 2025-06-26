@@ -1,7 +1,10 @@
-import EvaluationContext from './evaluationcontext';
-import { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import TSExpressions from './tsexpressions';
+import EvaluationContext from "./evaluationcontext";
+import { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import TSExpressions from "./tsexpressions";
 
 /**
  * Simple Text Expression as value of a Range in a Group or part of the value, i.e. prefix or suffix to a TermExpression.
@@ -18,10 +21,10 @@ export default class TSFormatExpression extends BaseTSExpression {
     const text = await this.expressions.evaluate(evalcontext);
     let result;
     switch (this.name) {
-      case 'Bold':
+      case "Bold":
         result = new SingleTSExpressionResult(`<b>${text.asString()}</b>`);
         break;
-      case 'Italic':
+      case "Italic":
         result = new SingleTSExpressionResult(`<em>${text.asString()}</em>`);
         break;
       default:

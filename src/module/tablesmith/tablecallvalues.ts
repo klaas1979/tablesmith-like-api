@@ -1,14 +1,14 @@
-import TSGroup from './tsgroup';
-import { TSTable } from './tstable';
+import TSGroup from "./tsgroup";
+import { TSTable } from "./tstable";
 
 /**
  * Managed object of this form with all data.
  */
 export const enum MODIFIERS {
-  plus = '+',
-  minus = '-',
-  equal = '=',
-  none = 'none',
+  plus = "+",
+  minus = "-",
+  equal = "=",
+  none = "none",
 }
 export class TableCallValues {
   table: TSTable | undefined;
@@ -20,8 +20,8 @@ export class TableCallValues {
   parameters: string[] | undefined;
   rollCount: number;
   constructor() {
-    this.tablename = '';
-    this.groupname = 'Start';
+    this.tablename = "";
+    this.groupname = "Start";
     this.modifier = MODIFIERS.none;
     this.modifierValue = 0;
     this.parameters = [];
@@ -37,7 +37,8 @@ export class TableCallValues {
     if (this.table) {
       const numParams = this.table.parameters.length;
       if (numParams > 0) {
-        result = this.parameters == null || this.parameters?.length !== numParams;
+        result =
+          this.parameters == null || this.parameters?.length !== numParams;
       }
     }
     return result;
@@ -50,11 +51,13 @@ export class TableCallValues {
    */
   createExpression(): string {
     this.updateNames();
-    let mod = '';
-    let params = '';
-    let count = '';
-    if (this.modifier != MODIFIERS.none) mod = `${this.modifier}${this.modifierValue}`;
-    if (this.parameters && this.parameters.length > 0) params = `(${this.parameters.join(',')})`;
+    let mod = "";
+    let params = "";
+    let count = "";
+    if (this.modifier != MODIFIERS.none)
+      mod = `${this.modifier}${this.modifierValue}`;
+    if (this.parameters && this.parameters.length > 0)
+      params = `(${this.parameters.join(",")})`;
     if (this.rollCount && this.rollCount > 1) count = `:${this.rollCount}`;
     return `[${this.tablename}.${this.groupname}${mod}${params}]${count}`;
   }

@@ -1,7 +1,10 @@
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { SingleTSExpressionResult, TSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
-import DSFieldCompareExpression from './dsfieldcompareexpression';
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  SingleTSExpressionResult,
+  TSExpressionResult,
+} from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
+import DSFieldCompareExpression from "./dsfieldcompareexpression";
 
 /**
  * Class for TS-Function DSFind.
@@ -21,15 +24,24 @@ export default class TSDSFindExpression extends BaseTSExpression {
     this.fieldsExpressions = fieldsExpressions;
   }
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
-    const variable = (await this.storeVariableExpression.evaluate(evalcontext)).asString();
+    const variable = (
+      await this.storeVariableExpression.evaluate(evalcontext)
+    ).asString();
     const store = evalcontext.readStores.get(variable);
     if (!store) throw Error(`No Datastore read under variable '${variable}'`);
-    const start = (await this.startIndexExpression.evaluate(evalcontext)).asInt();
+    const start = (
+      await this.startIndexExpression.evaluate(evalcontext)
+    ).asInt();
     let indices: number[] = [];
     for (const [currentFieldIndex, field] of this.fieldsExpressions.entries()) {
       const fieldName = (await field.name.evaluate(evalcontext)).trim();
       const compareValue = (await field.value.evaluate(evalcontext)).asString();
-      const matchingIndices = store.filter(start, fieldName, field.operator, compareValue);
+      const matchingIndices = store.filter(
+        start,
+        fieldName,
+        field.operator,
+        compareValue,
+      );
       if (currentFieldIndex === 0) indices = matchingIndices;
       else indices = this.reduceMatch(indices, matchingIndices);
     }
@@ -51,7 +63,7 @@ export default class TSDSFindExpression extends BaseTSExpression {
       .map((field) => {
         return field.getExpression();
       })
-      .join(',');
+      .join(",");
     return `{DSFind~${variable},${index},${fields}}`;
   }
 }

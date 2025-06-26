@@ -1,6 +1,6 @@
-import TSExpression from '../tsexpression';
-import { BaseMathTerm } from './basemathterm';
-import TermCalc from './termcalc';
+import TSExpression from "../tsexpression";
+import { BaseMathTerm } from "./basemathterm";
+import TermCalc from "./termcalc";
 
 /**
  * Division term for the "/" operator.
@@ -15,6 +15,6 @@ export default class DivTerm extends BaseMathTerm implements TermCalc {
     return a / b;
   }
   operator(): string {
-    return '/';
+    return "/";
   }
 }

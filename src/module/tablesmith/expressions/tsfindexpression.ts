@@ -1,6 +1,9 @@
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
 
 /**
  * Finds index of text in text, starting with index 1 not 0.
@@ -9,7 +12,11 @@ export default class TSFindExpression extends BaseTSExpression {
   private indexExpression: TSExpression;
   private searchExpression: TSExpression;
   private textExpression: TSExpression;
-  constructor(indexExpression: TSExpression, searchExpression: TSExpression, textExpression: TSExpression) {
+  constructor(
+    indexExpression: TSExpression,
+    searchExpression: TSExpression,
+    textExpression: TSExpression,
+  ) {
     super();
     this.indexExpression = indexExpression;
     this.searchExpression = searchExpression;
@@ -17,7 +24,9 @@ export default class TSFindExpression extends BaseTSExpression {
   }
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
     const index = (await this.indexExpression.evaluate(evalcontext)).asInt();
-    const search = (await this.searchExpression.evaluate(evalcontext)).asString();
+    const search = (
+      await this.searchExpression.evaluate(evalcontext)
+    ).asString();
     const text = (await this.textExpression.evaluate(evalcontext)).asString();
     const found = text.indexOf(search, index - 1);
     return new SingleTSExpressionResult(found + 1);

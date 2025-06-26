@@ -1,5 +1,5 @@
-import { parse } from './peggycall';
-import { TableCallValues } from '../tablecallvalues';
+import { parse } from "./peggycall";
+import { TableCallValues } from "../tablecallvalues";
 
 class Callparser {
   parse(call: string, options: TableCallValues): void {

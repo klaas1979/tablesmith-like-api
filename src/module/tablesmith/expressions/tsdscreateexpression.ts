@@ -1,8 +1,11 @@
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { SingleTSExpressionResult, TSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
-import DSFieldExpression from './dsfieldexpression';
-import { ObjectArrayDSStore } from '../dsstore/objectarraydsstore';
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  SingleTSExpressionResult,
+  TSExpressionResult,
+} from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
+import DSFieldExpression from "./dsfieldexpression";
+import { ObjectArrayDSStore } from "../dsstore/objectarraydsstore";
 
 /**
  * Class for TS-Function DSCreate, creating Dataset with default values.
@@ -10,13 +13,18 @@ import { ObjectArrayDSStore } from '../dsstore/objectarraydsstore';
 export default class TSDSCreateExpression extends BaseTSExpression {
   private storeVariableExpression: TSExpression;
   private fieldsExpressions: DSFieldExpression[];
-  constructor(storeVariableExpression: TSExpression, fieldsExpressions: DSFieldExpression[]) {
+  constructor(
+    storeVariableExpression: TSExpression,
+    fieldsExpressions: DSFieldExpression[],
+  ) {
     super();
     this.storeVariableExpression = storeVariableExpression;
     this.fieldsExpressions = fieldsExpressions;
   }
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
-    const variable = (await this.storeVariableExpression.evaluate(evalcontext)).asString();
+    const variable = (
+      await this.storeVariableExpression.evaluate(evalcontext)
+    ).asString();
     const dsStore = new ObjectArrayDSStore(variable);
     for (const field of this.fieldsExpressions) {
       const name = (await field.name.evaluate(evalcontext)).asString();
@@ -24,7 +32,7 @@ export default class TSDSCreateExpression extends BaseTSExpression {
       dsStore.addField(name, defaultvalue);
     }
     evalcontext.createDSStore(variable, dsStore);
-    return new SingleTSExpressionResult('');
+    return new SingleTSExpressionResult("");
   }
 
   getExpression(): string {
@@ -33,7 +41,7 @@ export default class TSDSCreateExpression extends BaseTSExpression {
       .map((field) => {
         return field.getExpression();
       })
-      .join(',');
+      .join(",");
     return `{DSCreate~${variable},${fields}}`;
   }
 }

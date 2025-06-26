@@ -1,8 +1,8 @@
-import EvaluationContext from './evaluationcontext';
+import EvaluationContext from "./evaluationcontext";
 
 enum TYPE {
-  variable = '!',
-  group = '.',
+  variable = "!",
+  group = ".",
 }
 
 export default class CallSplitter {
@@ -17,9 +17,12 @@ export default class CallSplitter {
     return new CallSplitter(TYPE.group);
   }
 
-  split(evalcontext: EvaluationContext, input: string): { tablename: string; variablename: string } {
+  split(
+    evalcontext: EvaluationContext,
+    input: string,
+  ): { tablename: string; variablename: string } {
     const tableGroup = input.trim().split(this.type);
-    const result = { tablename: '', variablename: '' };
+    const result = { tablename: "", variablename: "" };
     switch (tableGroup.length) {
       case 1:
         result.tablename = evalcontext.getCurrentCallTablename();
@@ -30,7 +33,9 @@ export default class CallSplitter {
         result.variablename = tableGroup[1];
         break;
       default:
-        throw Error(`Could not get variable expression did not result in ([tablename].)?[varname] but '${input}'`);
+        throw Error(
+          `Could not get variable expression did not result in ([tablename].)?[varname] but '${input}'`,
+        );
     }
     return result;
   }

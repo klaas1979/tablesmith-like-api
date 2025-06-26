@@ -1,6 +1,6 @@
-import { DSStore } from './dsstore';
-import { DSStoreFactory } from './dsstoryfactory';
-import { ObjectArrayDSStore } from './objectarraydsstore';
+import { DSStore } from "./dsstore";
+import { DSStoreFactory } from "./dsstoryfactory";
+import { ObjectArrayDSStore } from "./objectarraydsstore";
 
 /**
  * DSStoreDatabase provides the Backend to save the Data to any backend.
@@ -31,7 +31,8 @@ export class DSStores {
     let result = this.factory.get(storename);
     if (result === null) {
       const jsonData = await this.db.get(storename);
-      if (!jsonData) throw Error(`Could not get DSStore for name '${storename}'`);
+      if (!jsonData)
+        throw Error(`Could not get DSStore for name '${storename}'`);
       const data = JSON.parse(jsonData) as Map<string, string>[];
       result = new ObjectArrayDSStore(storename, data);
     }

@@ -68,7 +68,12 @@ export interface DSStore {
    * @param value to compare to with operator.
    * @returns all indices that match the filter.
    */
-  filter(startIndex: number, fieldName: string, operator: string, value: string): number[];
+  filter(
+    startIndex: number,
+    fieldName: string,
+    operator: string,
+    value: string,
+  ): number[];
 
   /**
    * Shuffles this DSStore.

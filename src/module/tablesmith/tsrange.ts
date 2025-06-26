@@ -1,7 +1,7 @@
-import EvaluationContext from './expressions/evaluationcontext';
-import TSExpression from './expressions/tsexpression';
-import { TSExpressionResult } from './expressions/tsexpressionresult';
-import TSExpressions from './expressions/tsexpressions';
+import EvaluationContext from "./expressions/evaluationcontext";
+import TSExpression from "./expressions/tsexpression";
+import { TSExpressionResult } from "./expressions/tsexpressionresult";
+import TSExpressions from "./expressions/tsexpressions";
 
 class TSRange {
   lower: number;
@@ -49,7 +49,9 @@ class TSRange {
     try {
       return await this.expressions.evaluate(evalcontext);
     } catch (error) {
-      throw Error(`Error in Range '${this.lower}-${this.upper}'=>'${this.getExpression()}':\n${error}`);
+      throw Error(
+        `Error in Range '${this.lower}-${this.upper}'=>'${this.getExpression()}':\n${error}`,
+      );
     }
   }
 

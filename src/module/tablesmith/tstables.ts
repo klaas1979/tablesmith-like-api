@@ -1,5 +1,5 @@
-import EvaluationContext from './expressions/evaluationcontext';
-import { TSTable } from './tstable';
+import EvaluationContext from "./expressions/evaluationcontext";
+import { TSTable } from "./tstable";
 
 /**
  * The collection of all loaded tables that is used to retrieve instances or load them.
@@ -35,7 +35,7 @@ class TSTables {
    */
   deleteForName(name: string): void {
     const existingIndex = this.tables.findIndex((table) => {
-      table.name.toLowerCase() === name.toLowerCase();
+      return table.name.toLowerCase() === name.toLowerCase();
     });
     if (existingIndex >= 0) this.tables.splice(existingIndex, 1);
   }
@@ -59,7 +59,9 @@ class TSTables {
   tableForName(name: string): TSTable | undefined {
     if (name === undefined) return undefined;
     name = name.toLowerCase();
-    return this.tables.find((current) => current.getName().toLowerCase() === name);
+    return this.tables.find(
+      (current) => current.getName().toLowerCase() === name,
+    );
   }
 
   /**
@@ -68,7 +70,7 @@ class TSTables {
    * @returns Table for name or undefined if no table was found.
    */
   tablesForFolder(folder: { name: string } | string): TSTable[] {
-    const name = typeof folder == 'string' ? folder : folder.name;
+    const name = typeof folder == "string" ? folder : folder.name;
     return this.tables.filter((current) => current.folder === name);
   }
 

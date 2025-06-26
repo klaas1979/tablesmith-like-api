@@ -1,6 +1,9 @@
-import EvaluationContext from './evaluationcontext';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
+import EvaluationContext from "./evaluationcontext";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
 
 /**
  * Simple Line Expression that separates the Output via a Line or other visual cue.
@@ -22,9 +25,11 @@ export default class TSLineExpression extends BaseTSExpression {
 
   private async evaluateAlign(evalcontext: EvaluationContext): Promise<string> {
     const align = (await this.alignExpression.evaluate(evalcontext)).trim();
-    const allowed = ['left', 'center', 'right'];
+    const allowed = ["left", "center", "right"];
     if (!allowed.includes(align.toLowerCase()))
-      throw Error(`Align was '${align}', allowed values '${allowed.join(',')}'`);
+      throw Error(
+        `Align was '${align}', allowed values '${allowed.join(",")}'`,
+      );
     return align;
   }
 

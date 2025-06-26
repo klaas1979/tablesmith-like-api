@@ -1,6 +1,9 @@
-import EvaluationContext from './evaluationcontext';
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, TSExpressionResultCollection } from './tsexpressionresult';
+import EvaluationContext from "./evaluationcontext";
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  TSExpressionResultCollection,
+} from "./tsexpressionresult";
 
 /**
  * Collection of expressions that make up the result of a TSRange or the Before and After parts within a Group.
@@ -32,7 +35,7 @@ export default class TSExpressions extends BaseTSExpression {
    * @returns string The combined representation of all contained expressions.
    */
   getExpression(): string {
-    let result = '';
+    let result = "";
     for (const expression of this.expressions) {
       result += expression.getExpression();
     }

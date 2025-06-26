@@ -1,6 +1,9 @@
-import TSExpression, { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
-import EvaluationContext from './evaluationcontext';
+import TSExpression, { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
+import EvaluationContext from "./evaluationcontext";
 
 /**
  * Replace Expression to replace text with other text.
@@ -24,13 +27,18 @@ export default class TSReplaceExpression extends BaseTSExpression {
   }
   async evaluate(evalcontext: EvaluationContext): Promise<TSExpressionResult> {
     let search = (await this.searchExpression.evaluate(evalcontext)).asString();
-    let replace = (await this.replaceExpression.evaluate(evalcontext)).asString();
-    if (this.name === 'CommaReplace') {
-      if (search.trim() === '0') search = ',';
-      else if (search.trim() === '1') {
+    let replace = (
+      await this.replaceExpression.evaluate(evalcontext)
+    ).asString();
+    if (this.name === "CommaReplace") {
+      if (search.trim() === "0") search = ",";
+      else if (search.trim() === "1") {
         search = replace;
-        replace = ',';
-      } else throw Error(`Cannot CommaReplace unknown type '${search}' valid values=0,1`);
+        replace = ",";
+      } else
+        throw Error(
+          `Cannot CommaReplace unknown type '${search}' valid values=0,1`,
+        );
     }
     const text = (await this.textExpression.evaluate(evalcontext)).asString();
     const replaced = text.replace(this.createSearchRegex(search), replace);
@@ -38,8 +46,8 @@ export default class TSReplaceExpression extends BaseTSExpression {
   }
 
   createSearchRegex(regex: string): RegExp {
-    const pattern = regex.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
-    return new RegExp(pattern, 'g');
+    const pattern = regex.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // $& means the whole matched string
+    return new RegExp(pattern, "g");
   }
 
   getExpression(): string {

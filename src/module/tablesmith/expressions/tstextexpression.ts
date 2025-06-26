@@ -1,6 +1,9 @@
-import EvaluationContext from './evaluationcontext';
-import { BaseTSExpression } from './tsexpression';
-import { TSExpressionResult, SingleTSExpressionResult } from './tsexpressionresult';
+import EvaluationContext from "./evaluationcontext";
+import { BaseTSExpression } from "./tsexpression";
+import {
+  TSExpressionResult,
+  SingleTSExpressionResult,
+} from "./tsexpressionresult";
 
 /**
  * Simple Text Expression as value of a Range in a Group or part of the value, i.e. prefix or suffix to a TermExpression.
@@ -19,10 +22,10 @@ export default class TSTextExpression extends BaseTSExpression {
 
   getExpression(): string {
     return this.text
-      .replace(/%/g, '/%')
-      .replace(/\[/g, '/[')
-      .replace(/]/g, '/]')
-      .replace(/{/g, '/{')
-      .replace(/}/g, '/}');
+      .replace(/%/g, "/%")
+      .replace(/\[/g, "/[")
+      .replace(/]/g, "/]")
+      .replace(/{/g, "/{")
+      .replace(/}/g, "/}");
   }
 }

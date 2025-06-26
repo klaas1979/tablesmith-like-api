@@ -1,27 +1,26 @@
-const argv = require('yargs').argv;
-const fs = require('fs-extra');
-const gulp = require('gulp');
-const path = require('path');
-const peggy = require('./gulp-peggy');
+const fs = require("fs-extra");
+const gulp = require("gulp");
+const peggy = require("./gulp-peggy.cjs");
 
 /********************/
 /*  CONFIGURATION   */
 /********************/
 
-const name = path.basename(path.resolve('.'));
-const sourceDirectory = './src';
-const buildDirectory = './src/module/tablesmith';
-const distDirectory = './lib';
-const sourceFileExtension = 'ts';
-const peggyGrammarExtension = 'pegjs';
-const grammarFilePath = 'src/peggy/';
+const sourceDirectory = "./src";
+const buildDirectory = "./src/module/tablesmith";
+const distDirectory = "./lib";
+const sourceFileExtension = "ts";
+const peggyGrammarExtension = "pegjs";
+const grammarFilePath = "src/peggy/";
 
 /********************/
 /* Peggy Parser Gen */
 /********************/
 
 async function peggyCopyDTS() {
-  return gulp.src(`${grammarFilePath}*.d.ts`).pipe(gulp.dest(`${buildDirectory}`));
+  return gulp
+    .src(`${grammarFilePath}*.d.ts`)
+    .pipe(gulp.dest(`${buildDirectory}`));
 }
 
 async function peggyGen() {
@@ -39,8 +38,16 @@ async function peggyGen() {
  * Watch for changes in grammars
  */
 function buildWatchPeggy() {
-  gulp.watch(`${sourceDirectory}/**/*.${peggyGrammarExtension}`, { ignoreInitial: false }, peggyGen);
-  gulp.watch(`${grammarFilePath}*.d.ts`, { ignoreInitial: false }, peggyCopyDTS);
+  gulp.watch(
+    `${sourceDirectory}/**/*.${peggyGrammarExtension}`,
+    { ignoreInitial: false },
+    peggyGen,
+  );
+  gulp.watch(
+    `${grammarFilePath}*.d.ts`,
+    { ignoreInitial: false },
+    peggyCopyDTS,
+  );
 }
 
 /**
@@ -48,7 +55,9 @@ function buildWatchPeggy() {
  */
 function buildWatch() {
   buildWatchPeggy();
-  gulp.watch(`${sourceDirectory}/**/*.${sourceFileExtension}`, { ignoreInitial: false }, buildCode, compilePacks);
+  gulp.watch(`${sourceDirectory}/**/*.${sourceFileExtension}`, {
+    ignoreInitial: false,
+  });
 }
 
 /********************/
@@ -61,8 +70,8 @@ function buildWatch() {
 async function clean() {
   const distFiles = [distDirectory];
 
-  console.log(' ', 'Dist files to clean:');
-  console.log('   ', distFiles.join('\n    '));
+  console.log(" ", "Dist files to clean:");
+  console.log("   ", distFiles.join("\n    "));
 
   for (const filePath of distFiles) {
     await fs.remove(`${filePath}`);

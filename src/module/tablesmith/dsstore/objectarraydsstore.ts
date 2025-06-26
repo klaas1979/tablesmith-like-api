@@ -1,4 +1,4 @@
-import { DSStore } from './dsstore';
+import { DSStore } from "./dsstore";
 
 /**
  * Dataset store based on an array of unknown objects.
@@ -50,7 +50,9 @@ export class ObjectArrayDSStore implements DSStore {
    */
   removeEntry(index: number) {
     if (index < 1 || index > this.size())
-      throw Error(`Can not remove entry index '${index}' out of bounds=1-${this.size()}`);
+      throw Error(
+        `Can not remove entry index '${index}' out of bounds=1-${this.size()}`,
+      );
     this.data.splice(index, 1);
   }
 
@@ -100,7 +102,9 @@ export class ObjectArrayDSStore implements DSStore {
    */
   getEntryField(index: number, fieldName: string): string {
     if (index < 1 || index > this.size())
-      throw Error(`Cannot get field '${fieldName}' for index '${index}' out of bounds '1-${this.size()}`);
+      throw Error(
+        `Cannot get field '${fieldName}' for index '${index}' out of bounds '1-${this.size()}`,
+      );
     this.checkField(fieldName);
     const fieldValue = this.getEntry(index)[fieldName as keyof object];
     return fieldValue;
@@ -108,7 +112,9 @@ export class ObjectArrayDSStore implements DSStore {
 
   private checkField(fieldName: string) {
     if (!this.fields.has(fieldName))
-      throw Error(`Cannot get field '${fieldName}' undefined, valid fields '${[...this.fields.keys()].join(',')}'`);
+      throw Error(
+        `Cannot get field '${fieldName}' undefined, valid fields '${[...this.fields.keys()].join(",")}'`,
+      );
   }
 
   /**
@@ -132,7 +138,12 @@ export class ObjectArrayDSStore implements DSStore {
    * @param value to compare to with operator.
    * @returns all indices that match the filter.
    */
-  filter(startIndex: number, fieldName: string, operator: string, value: string): number[] {
+  filter(
+    startIndex: number,
+    fieldName: string,
+    operator: string,
+    value: string,
+  ): number[] {
     this.checkField(fieldName);
     const matches = this.data.slice(startIndex).map((e, index) => {
       const realIndex = index + startIndex;
@@ -151,27 +162,36 @@ export class ObjectArrayDSStore implements DSStore {
     let result = false;
     const fieldAsNumber = Number.parseFloat(fieldValue);
     const valueAsNumber = Number.parseFloat(value);
-    const asNumber = !Number.isNaN(fieldAsNumber) && !Number.isNaN(valueAsNumber);
+    const asNumber =
+      !Number.isNaN(fieldAsNumber) && !Number.isNaN(valueAsNumber);
     switch (operator) {
-      case '<':
+      case "<":
         result = asNumber ? fieldAsNumber < valueAsNumber : fieldValue < value;
         break;
-      case '>':
+      case ">":
         result = asNumber ? fieldAsNumber > valueAsNumber : fieldValue > value;
         break;
-      case '=':
-      case '~':
-        result = asNumber ? fieldAsNumber === valueAsNumber : fieldValue === value;
+      case "=":
+      case "~":
+        result = asNumber
+          ? fieldAsNumber === valueAsNumber
+          : fieldValue === value;
         break;
-      case '<=':
-        result = asNumber ? fieldAsNumber <= valueAsNumber : fieldValue <= value;
+      case "<=":
+        result = asNumber
+          ? fieldAsNumber <= valueAsNumber
+          : fieldValue <= value;
         break;
-      case '>=':
-        result = asNumber ? fieldAsNumber >= valueAsNumber : fieldValue >= value;
+      case ">=":
+        result = asNumber
+          ? fieldAsNumber >= valueAsNumber
+          : fieldValue >= value;
         break;
-      case '!=':
-      case '!~':
-        result = asNumber ? fieldAsNumber != valueAsNumber : fieldValue != value;
+      case "!=":
+      case "!~":
+        result = asNumber
+          ? fieldAsNumber != valueAsNumber
+          : fieldValue != value;
         break;
       default:
         throw Error(`Unknown operator for field comparision '${operator}'`);
@@ -194,7 +214,10 @@ export class ObjectArrayDSStore implements DSStore {
       currentIndex--;
 
       // And swap it with the current element.
-      [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+      [array[currentIndex], array[randomIndex]] = [
+        array[randomIndex],
+        array[currentIndex],
+      ];
     }
     this.data.splice(1, this.data.length - 1, ...array);
   }
