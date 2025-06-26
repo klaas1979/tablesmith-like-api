@@ -28,6 +28,7 @@
     "prepublishOnly": "npm run build",
     "bundle": "rollup -c",
     "release": "standard-version",
+    "release:full": "npm run lint && npm test && npm run release && git push --follow-tags && npm publish",
     "lint": "eslint --ext .ts,.js .",
     "lint:fix": "eslint --ext .ts,.js --fix .",
     "format": "prettier --write \"./**/*.(ts|js|json|css)\"",
