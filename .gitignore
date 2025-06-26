@@ -20,6 +20,9 @@ npm-debug.log
 !.yarn/versions
 .pnp.*
 
+# Build lib
+dist
+
 # Peggy generated Parsers
 build
 
