@@ -24,7 +24,7 @@ module.exports = function (opts) {
     }
 
     // always generate source code of parser
-    var options = assign({ output: "source", format: "commonjs" }, opts);
+    var options = assign({ output: "source", format: "es" }, opts);
 
     var filePath = file.path;
 
