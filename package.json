@@ -1,7 +1,7 @@
 {
   "name": "tablesmith-like-api",
   "type": "module",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "A Tablesmith-like tables API",
   "license": "MIT",
   "homepage": "https://github.com/klaas1979/tablesmith-like-api",
