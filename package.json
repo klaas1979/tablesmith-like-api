@@ -17,10 +17,18 @@
   "module": "./lib/esm/index.js",
   "browser": "./dist/tablesmith.umd.js",
   "unpkg": "./dist/tablesmith.umd.js",
+  "types": "./lib/esm/index.d.ts",
   "files": [
     "lib/",
     "dist/"
   ],
+  "exports": {
+    ".": {
+      "import": "./lib/esm/index.js",
+      "require": "./lib/cjs/src/index.js",
+      "types": "./lib/esm/index.d.ts"
+    }
+  },
   "scripts": {
     "build": "gulp build && tsc -p tsconfig.json && tsc -p tsconfig-cjs.json && npm run bundle",
     "build:watch": "gulp watchpeggy",
