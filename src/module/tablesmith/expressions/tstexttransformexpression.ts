@@ -61,7 +61,9 @@ export default class TSTextTransformExpression extends BaseTSExpression {
   }
 
   private isVowelStart(text: string): boolean {
-    return text.match(/[^aeiou].*/i) !== null;
+    const trimmed = text.trim();
+    if (trimmed.length === 0) return false;
+    return /^[aeiou]/i.test(trimmed);
   }
 
   getExpression(): string {

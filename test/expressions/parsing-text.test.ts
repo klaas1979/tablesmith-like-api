@@ -337,8 +337,20 @@ describe("{VowelStart~", () => {
       expect(result).toBe("1");
     });
   });
+  it("word starting with vowel", async () => {
+    simpleTable = ":Start\n1,{VowelStart~Apple}\n";
+    tablesmith.addTable("folder", filename, simpleTable);
+    const result = (await tablesmith.evaluate(`[${filename}]`)).asString();
+    expect(result).toBe("1");
+  });
   it("non vowel", async () => {
     simpleTable = ":Start\n1,{VowelStart~B}\n";
+    tablesmith.addTable("folder", filename, simpleTable);
+    const result = (await tablesmith.evaluate(`[${filename}]`)).asString();
+    expect(result).toBe("0");
+  });
+  it("word starting with consonant", async () => {
+    simpleTable = ":Start\n1,{VowelStart~Banana}\n";
     tablesmith.addTable("folder", filename, simpleTable);
     const result = (await tablesmith.evaluate(`[${filename}]`)).asString();
     expect(result).toBe("0");
@@ -372,10 +384,10 @@ describe("{AorAn~", () => {
     });
   });
   it("non vowel", async () => {
-    simpleTable = ":Start\n1,{AorAn~B}\n";
+    simpleTable = ":Start\n1,{AorAn~Skeleton}\n";
     tablesmith.addTable("folder", filename, simpleTable);
     const result = (await tablesmith.evaluate(`[${filename}]`)).asString();
-    expect(result).toBe("a B");
+    expect(result).toBe("a Skeleton");
   });
 });
 
