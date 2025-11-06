@@ -11,6 +11,9 @@ const { configs } = tsEslintPlugin;
 
 export default defineConfig([
   {
+    ignores: ["src/module/tablesmith/parser/peggy*.js"],
+  },
+  {
     files: ["src/**/*.ts", "src/**/*.tsx"],
     languageOptions: {
       parser,
@@ -60,7 +63,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["*.js", "*.cjs", "*.mjs"],
+    files: ["**/*.js", "**/*.cjs", "**/*.mjs"],
     languageOptions: {
       sourceType: "module",
       globals: {
@@ -69,6 +72,7 @@ export default defineConfig([
       },
     },
     plugins: {
+      "@typescript-eslint": tsEslintPlugin,
       prettier: prettierPlugin,
     },
     rules: {

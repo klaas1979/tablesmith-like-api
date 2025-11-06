@@ -1,8 +1,8 @@
 # tablesmith-like-api
 
-![CI](https://github.com/klaas1979/tablesmith-like-api/actions/workflows/node.js.yml/badge.svg)
-[![GitHub release](https://img.shields.io/github/release/klaas1979/tablesmith-like-api?include_prereleases=&sort=semver&color=blue)](https://github.com/klaas1979/tablesmith-like-api/releases/)
-[![License](https://img.shields.io/badge/License-MIT-blue)](https://github.com/klaas1979/tablesmith-like-api/blob/main/LICENSE.txt)
+[![CI](https://github.com/klaas1979/tablesmith-like-api/actions/workflows/ci.yml/badge.svg)](https://github.com/klaas1979/tablesmith-like-api/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/tablesmith-like-api.svg?color=blue)](https://www.npmjs.com/package/tablesmith-like-api)
+[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 A minimal Tablesmith-like table parser and evaluator for JavaScript/TypeScript.
 
@@ -14,7 +14,7 @@ Install from npm:
 
 Use via unpkg CDN:
 
-    <script src="https://unpkg.com/tablesmith-like-api/dist/tablesmith.umd.min.js"></script>
+    <script src="https://unpkg.com/tablesmith-like-api/dist/tablesmith.umd.js"></script>
 
 ## Usage
 
@@ -44,7 +44,7 @@ Use via unpkg CDN:
 
 #### Browser (UMD)
 
-    <script src="https://unpkg.com/tablesmith-like-api/dist/tablesmith.umd.min.js"></script>
+    <script src="https://unpkg.com/tablesmith-like-api/dist/tablesmith.umd.js"></script>
     <script>
       const ts = new Tablesmith();
     </script>
@@ -106,7 +106,7 @@ Support DSRead, DSWrite and other dataset operations by registering a DSStores b
 
 ## API Reference
 
-See FUNCTIONS.md for full documentation of available functions.
+See [FUNCTIONS.md](FUNCTIONS.md) for full documentation of available functions.
 
 ## Building
 
